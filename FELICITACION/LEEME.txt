@@ -1,0 +1,22 @@
+FELICITACIÓN DE SELENE · V02
+
+Extrae la carpeta FELICITACION completa y abre index.html en un navegador de escritorio. Para jugar en el móvil, abre el módulo desde el alojamiento web en horizontal.
+
+Pulsa «Ver felicitación». Tras el desfile, toca la imagen mientras Selene posa. El botón «?» revela las seis zonas de interacción. Al terminar cada reacción, Selene vuelve a posar. «Repetir felicitación» inicia el desfile de nuevo.
+
+Cada reacción conserva su propio audio con volumen reforzado. Un nuevo toque reinicia la reacción o cambia a la nueva zona. Los lados se indican tal como los ves en pantalla.
+
+V01  Centro del cuerpo
+V02  Derecha del cuerpo
+V03  Izquierda del cuerpo
+V04  Izquierda de la cara
+V05  Derecha de la cara
+V06  Frente y parte superior de la cabeza
+
+En modo independiente, «Salir y ver tu puntuación» vuelve a la portada del módulo.
+
+INTEGRACIÓN POSTERIOR EN EL CAPÍTULO III
+
+Copia FELICITACION junto al index.html del capítulo. Abre FELICITACION/index.html#auto en el iframe del juego con allow="autoplay; fullscreen" y allowfullscreen. Si el navegador bloquea el inicio con sonido, se muestra «Continuar».
+
+Pausa la música del capítulo al abrir el módulo. Para volver al menú, comprueba que event.source sea el contentWindow del iframe, que el origen coincida con el sitio del juego y que event.data.type sea 'selene' y event.data.action sea 'continuar'. A continuación, cierra el iframe y vuelve al menú. El módulo independiente no escribe en el guardado del juego.

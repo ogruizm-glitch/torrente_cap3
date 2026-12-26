@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Felices 30, Selene! · Torrente &amp; Asociados · V02</title>
+<link rel="stylesheet" href="gala.css">
+</head>
+<body>
+<main id="gala" data-mode="cover">
+ <video id="film" playsinline webkit-playsinline preload="auto" src="media/0.mp4" poster="media/gala.webp" disablepictureinpicture></video>
+ <section id="welcome">
+  <div class="invite">
+   <div class="brand">Torrente <i>&amp;</i> Asociados</div>
+   <div class="ornament" aria-hidden="true">✦</div>
+   <h1>¡Felices 30,<br><em>Selene!</em></h1>
+   <button id="start" class="gold">▶ &nbsp; Ver felicitación</button>
+  </div>
+ </section>
+ <div id="spots" hidden>
+  <div id="bodyZones">
+   <button aria-label="Centro del cuerpo" data-clip="V01"></button>
+   <button aria-label="Cuerpo, derecha de la imagen" data-clip="V02"></button>
+   <button aria-label="Cuerpo, izquierda de la imagen" data-clip="V03"></button>
+  </div>
+  <div id="headZones">
+   <button aria-label="Cara, izquierda de la imagen" data-clip="V04"></button>
+   <button aria-label="Cara, derecha de la imagen" data-clip="V05"></button>
+   <button aria-label="Frente y parte superior de la cabeza" data-clip="V06"></button>
+  </div>
+ </div>
+ <div id="tools">
+  <button id="hint" hidden aria-label="Mostrar zonas interactivas" aria-pressed="false">?</button>
+  <button id="mute" hidden>Silenciar</button>
+  <button id="full" aria-label="Pantalla completa" hidden>⛶</button>
+ </div>
+ <button id="skip" hidden>Saltar vídeo ›</button>
+ <nav id="actions" hidden><button id="again">↻ &nbsp; Repetir felicitación</button><button class="gold" id="exit">Salir y ver tu puntuación</button></nav>
+ <div id="notice" role="status" hidden>Pulsa sobre diferentes partes de Selene para que proteste</div>
+ <button id="resume" class="gold" hidden>▶ &nbsp; Continuar</button>
+</main>
+<aside>Gira el móvil para ver la felicitación en horizontal.</aside>
+<script src="gala.js"></script>
+</body></html>
