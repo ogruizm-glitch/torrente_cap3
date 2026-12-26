@@ -11,7 +11,7 @@
 #game #sync10:disabled{pointer-events:none;opacity:1}
 #game #sync10:not(:disabled){background:#831d10;color:white}
 #game #modalbox:has(.localRank){max-height:92%;overflow:auto}
-</style></head>
+</style><style>html.to-locked body > :not(#to-access){display:none!important}#to-access{position:fixed;inset:0;z-index:2147483647;background:#17100b;color:#ffe4ad;display:grid;place-content:center;text-align:center;padding:24px;font:18px system-ui}#to-access a,#to-access button{color:#ffe4ad;background:#38271a;padding:12px;margin:8px;border:1px solid #ffc34b;border-radius:8px}#to-access[hidden]{display:none!important}</style><script>document.documentElement.classList.add('to-locked');</script></head>
 <body>
 <main id="game"  class="menu-open" data-hints="on" aria-label="Torrente & Asociados">
 <button id="wallet" class="pocket" title="Cartera · TIP" aria-label="Cartera · TIP" hidden></button><button id="recipe" class="pocket" title="Recetario" aria-label="Recetario" hidden></button><div id="scene">
@@ -144,13 +144,26 @@
 <iframe id="mini" hidden title="Minijuego del baño" allow="autoplay; fullscreen" allowfullscreen></iframe>
 </main>
 <div id="rotate">Gira el dispositivo para jugar en horizontal.</div>
-<script src="audio28.js">
+<script type="application/x-torrente-locked" src="audio28.js">
 </script>
-<script src="assets/ruisenor.js">
+<script type="application/x-torrente-locked" src="assets/ruisenor.js">
 </script>
-<script src="musica28.js?v=909">
+<script type="application/x-torrente-locked" src="musica28.js?v=909">
 </script>
-<script src="motor.js?v=1010">
+<script type="application/x-torrente-locked" src="motor.js?v=1010">
 </script>
-</body>
+<section id="to-access" role="status"><h2>TORRENTE &amp; ASOCIADOS</h2><p id="to-access-msg">Comprobando acceso a la agencia…</p><a href="https://ogruizm-glitch.github.io/">Volver al portal</a><button id="to-access-retry" hidden>Reintentar</button></section><script>
+(async()=>{
+const portal='https://ogruizm-glitch.github.io/',base='https://lvquejtiuwifrmhlugyl.supabase.co',key='sb_publishable_-DWexzkogB95EpNRy_NPeQ_1yYE2WPo',sessionKey='torrente.portal.test.session.v1';
+const msg=document.getElementById('to-access-msg'),retry=document.getElementById('to-access-retry');retry.onclick=()=>location.reload();
+const deny=()=>{location.replace(portal)};
+let session;try{session=JSON.parse(sessionStorage.getItem(sessionKey)||'null')}catch{deny();return}
+if(!session||typeof session.token!=='string'||!Number.isFinite(session.expires)||session.expires<=Date.now()){deny();return}
+async function request(path,post=false){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(base+path,{method:post?'POST':'GET',headers:{apikey:key,Authorization:'Bearer '+session.token,...(post?{'Content-Type':'application/json'}:{})},...(post?{body:'{}'}:{}),signal:controller.signal,cache:'no-store'});if(r.status===401||r.status===403){const e=new Error('Acceso denegado');e.denied=true;throw e}if(!r.ok)throw Error('Servicio no disponible');return await r.json()}finally{clearTimeout(timer)}}
+try{const u=await request('/auth/v1/user');const p=await request('/rest/v1/rpc/to_mi_perfil',true);if(!u?.id||p?.publico_v2!==true||typeof p.alias!=='string'||p.alias.length<3){deny();return}if(JSON.parse(sessionStorage.getItem(sessionKey)||'null')?.token!==session.token){deny();return}
+for(const old of document.querySelectorAll('script[type="application/x-torrente-locked"]')){const s=document.createElement('script');if(old.src){s.async=false;s.src=old.src;await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=reject;old.replaceWith(s)})}else{s.textContent=old.textContent;old.replaceWith(s)}}
+document.getElementById('to-access').hidden=true;document.documentElement.classList.remove('to-locked');
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+}catch(e){if(e.denied){deny();return}msg.textContent='No se ha podido comprobar el acceso o cargar el capítulo. Reintenta o vuelve al portal.';retry.hidden=false}
+})();</script></body>
 </html>
