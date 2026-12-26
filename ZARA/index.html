@@ -1,0 +1,70 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ZARA de LuX · Selene</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100907;color:#fff4db;display:grid;place-items:center;height:100dvh;font-family:Georgia,serif}main{position:relative;width:min(100vw,177.777dvh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden}video,#page,.full{position:absolute;inset:0;width:100%;height:100%}video{object-fit:cover}button{font:inherit;color:inherit;cursor:pointer;background:#180f0bef;border:1px solid #b98a44;border-radius:.6cqw;padding:.7cqw 1cqw;font-size:1.45cqw;touch-action:manipulation}button:hover,button:focus-visible,.on{background:#573018;color:white;outline:2px solid #ffd474;outline-offset:-2px}button:active{transform:scale(.97)}.gold{color:#2e1606;background:linear-gradient(#fff0b5,#dea348);font-weight:bold}.panel{position:absolute;background:linear-gradient(145deg,#241810f5,#0e0807f5);border:1px solid #dbac5d;box-shadow:0 .4cqw 2cqw #0008,inset 0 0 0 .25cqw #160f09,inset 0 0 0 .3cqw #946833;border-radius:1cqw;text-align:center;padding:1.1cqw;display:grid;gap:.65cqw}h1,h2,p{margin:0}h1{font-size:2.9cqw;font-weight:400;line-height:.96;color:#ffdc91}h2{font-size:2.35cqw;font-weight:400}small{font:1cqw Arial;letter-spacing:.13em;color:#f6cb82;text-transform:uppercase}.left{left:1.4%;top:3%;width:19%}.right{right:1.4%;top:23%;width:18%}.item{display:flex;align-items:center;text-align:left;gap:.7cqw;padding:.35cqw;font-size:1.28cqw}.pic{display:block;flex:none;width:4.1cqw;height:5.4cqw;background-size:230% 115%;background-position:6% 100%;border-radius:.35cqw}.bar{position:absolute;display:flex;gap:.6cqw;align-items:center;justify-content:center;bottom:2%;left:0;width:100%}.bar button{min-height:3.5cqw}.top{position:absolute;right:1.4%;top:3%;display:flex;gap:.5cqw}.spot{position:absolute;background:transparent;border:none;border-radius:0;padding:0}.spot:hover,.spot:focus-visible,.spot.on{background:#dcab3c44;outline:.25cqw solid #b27b19}.paper{position:absolute;width:89%;top:0;left:5.5%;aspect-ratio:16/9}.paper img{width:100%}.paper .spot{color:transparent}.line{display:flex;align-items:center;gap:1cqw;font-size:1.45cqw;text-align:left;border-bottom:1px solid #805635;padding:.38cqw}.line span{flex:1}.modal{position:absolute;inset:0;background:#100909b5;display:grid;place-items:center}.box{position:relative;width:55%;font-size:1.6cqw;padding:2cqw;gap:1cqw;max-height:53cqw;overflow:auto}.box .pic{height:4.7cqw;width:3.6cqw}.row{display:flex;justify-content:center;gap:1cqw}#msg{position:absolute;top:3%;left:50%;transform:translateX(-50%);background:#241209ed;padding:.8cqw 1.3cqw;border:1px solid gold;font-size:1.38cqw;pointer-events:none;border-radius:2cqw}#msg:empty{display:none}.hide{display:none}aside{display:none}@media(orientation:portrait){aside{display:block;position:fixed;bottom:12%;color:#e8c486;font-size:4vw}}
+.entry{position:absolute;background:#fffce3;color:#132851;border:.18cqw solid #244985;font:700 1.53cqw Arial;padding:.28cqw;line-height:1.2;min-height:4.7%;border-radius:.3cqw}.entry:focus{outline:.33cqw solid #ffa900}.entry:disabled{opacity:.55}#affected{left:14.3%;top:35.8%;width:24%}#part{left:10.5%;top:69.3%;width:24%}#number{left:28.2%;top:25.7%;width:7.3%}.pcfoot{position:absolute;bottom:1%;width:96%;left:2%;display:flex;align-items:center;justify-content:center;gap:1.3cqw;padding:.55cqw;border:1px solid #c6934d;background:#161729f5;border-radius:.65cqw;font:bold 1.65cqw Arial}button.lens,button.lens:active{position:absolute;left:45%;top:67%;transform:translate(-50%,-50%);font-size:3.3cqw;border-radius:50%;border:2px solid gold;padding:0;width:max(48px,6cqw);aspect-ratio:1;z-index:4;display:grid;place-items:center;touch-action:manipulation}
+button.lens:before{content:"";position:absolute;inset:-28% -75%}
+button.lens:active{background:#835318}.spot.on{outline:.32cqw solid #ffc000;box-shadow:0 0 .45cqw .15cqw #4e2500}.pcfoot button{font-weight:bold}@keyframes pulseGuide{0%,100%{opacity:1}50%{opacity:.42}}
+.pcfoot .guide{color:#ff4848;font-weight:900;animation:pulseGuide 1.15s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.pcfoot .guide{animation:none}}
+#msg{z-index:20;text-align:center;max-width:62%;font-size:1.75cqw}
+</style>
+<main><video muted playsinline loop></video><div id="page"></div><div id="dialog"></div><div id="msg" role="status"></div><audio src="media/song.mp3" preload="auto" loop></audio></main><aside>Gira el móvil para jugar en horizontal</aside>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),a=$('audio'),page=$('#page'),d=$('#dialog'),msg=$('#msg')
+const names=['Ni de Coña','Volante en descubierto','Alta Deudora','Desfalco Beige'],prices=[149995,299999,499995,699999],acts=['Brindar','Bailar','Morritos de diva','¡Vaya pelos!'],sizes=['XS','S','M','L'],chosen=[1,1,1,1]
+let i=0,k=0,mode='room',bag=[],timer,music=true,orders=[]
+const money=n=>(n/100).toLocaleString('de-DE',{minimumFractionDigits:2})+' €',total=()=>bag.reduce((s,x)=>s+prices[x.id],0),pic=j=>'<i class="pic" style="background-image:url(media/'+j+'.webp)"></i>',btn=(label,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+label+'</button>',spot=(label,x,y,w,h,fn,c='')=>'<button aria-label="'+label+'" class="spot '+c+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" onclick="'+fn+'"></button>'
+function say(t){clearTimeout(timer);msg.textContent=t;timer=setTimeout(()=>msg.textContent='',2100)}
+function closeBox(){d.innerHTML='';msg.textContent=''}
+function modal(html){closeBox();d.innerHTML='<div class="modal"><section class="panel box">'+html+'</section></div>'}
+function sound(){if(music&&mode==='room'&&k!==3&&a.paused)a.play().catch(()=>{});if(!music||mode!=='room'||k===3)a.pause()}
+function toggle(){music=k===3?!music:(a.paused?true:!music);sound();controls()}
+function room(j=i,b=0){closeBox();mode='room';parent.postMessage({type:'probador',active:true},'*');i=j;k=b;v.className='';v.loop=b!==3;v.muted=b!==3;v.src='media/Z'+(b===3?13+i:i*3+b+1)+'.mp4';v.play().catch(e=>{if(e.name!=='AbortError'&&mode==='room')say('Toca Posar para reproducir')});sound();controls()}
+function controls(){
+page.innerHTML='<div class="panel left"><h1>♛<br>ZARA <i style="font-size:2cqw">de LuX</i></h1><small>Colección</small>'+names.map((n,j)=>btn(pic(j)+n,'room('+j+')','item '+(j===i?'on':''))).join('')+btn('Ver ficha y tallas','card()')+'</div><div class="panel right"><small>Probador virtual</small>'+['Posar','Desfilar',acts[i]].map((n,b)=>btn(n,'pose('+b+')',b===k?'on':'')).join('')+btn('Sorpréndeme','surprise()',k===3?'on':'')+'<hr style="width:90%;border:0;border-top:1px solid #906531"><small>Talla '+sizes[chosen[i]]+'</small>'+btn(money(prices[i])+' ＋','add()','gold')+'</div><div class="top">'+btn(music&&(k===3||!a.paused)?'♫ Silenciar':'♫ Activar música','toggle()')+btn('× Salir','desktop()')+'</div><div class="bar" style="justify-content:space-between;padding:0 1.4%">'+btn('Mi cesta ('+bag.length+') · '+money(total()),'cart()')+btn('Comprar','cart()','gold')+'</div>'}
+function pose(b){if(b!==2||i===0)parent.postMessage('zara-action','*');room(i,b)}
+function surprise(){pose(3)}
+v.onended=()=>{if(mode==='room'&&k===3){const dialog=d.innerHTML;room(i,0);d.innerHTML=dialog}}
+function stop(m){parent.postMessage({type:'probador',active:false},'*');closeBox();mode=m;v.pause();v.className='hide';sound()}
+function card(j=i){stop('card');i=j;page.innerHTML='<div class="paper"><img src="media/'+i+'.webp" alt="'+names[i]+'">'+sizes.map((s,t)=>spot('Talla '+s,57.15+t*7.95,67.1,6.8,6.6,'chosen[i]='+t+';card()',chosen[i]===t?'on':'')).join('')+spot('Añadir al capricho',51,76.4,42.7,10,'add()')+spot('Probar prenda',5,17,37,80,'room()')+spot('Colección',69,5,9,8,'room()')+spot('Novedades',79,5,10,8,'card((i+1)%4)')+spot('Atracos',90,5,8,8,'cart()')+spot('Escritorio',4,4,17,9,'desktop()')+'</div><div class="bar">'+btn('Salir','desktop()')+btn('‹ Anterior','card((i+3)%4)')+btn('Probar con Selene','room()','gold')+btn('Cesta ('+bag.length+')','cart()')+btn('Siguiente ›','card((i+1)%4)')+'</div>'}
+function add(){bag.push({id:i,t:chosen[i]});mode==='room'?controls():card();say('Añadido · '+names[i]+' · '+sizes[chosen[i]])}
+function refresh(){closeBox();mode==='room'?controls():card()}
+function cart(){modal('<small>Selene Buenrollo · Compra ficticia</small><h2>Mis caprichos</h2><div style="max-height:23cqw;overflow:auto">'+(bag.map(({id,t},j)=>'<div class="line">'+pic(id)+'<span>'+names[id]+' · '+sizes[t]+'</span>'+money(prices[id])+btn('Quitar','bag.splice('+j+',1);refresh();cart()')+'</div>').join('')||'Tu cuenta respira tranquila. La cesta está vacía.')+'</div><h2>Total · '+money(total())+'</h2><div class="row">'+btn('Volver','closeBox()')+(bag.length?btn('Tramitar pedido','confirmOrder()','gold'):'')+'</div>')}
+function confirmOrder(){modal('<small>CTplan · Sesión de Selene</small><h2>¿Confirmar '+money(total())+'?</h2><p>Compra simulada. No se realizará ningún cargo.</p><div class="row">'+btn('Cancelar','cart()')+btn('Confirmar compra','buy()','gold')+'</div>')}
+function buy(){for(const x of bag)parent.postMessage({type:'bought',id:x.id},'*');orders.push(total());bag=[];refresh();modal('<small>Pedido ficticio nº '+orders.length+'</small><h2>¡Que lo disfrute Selene!</h2><p>'+money(orders.at(-1))+' · Envío gratuito a CTplan.</p><i>«A ver cómo meto yo esto en el parte de turno…»</i>'+btn('Seguir mirando','closeBox()')+btn('Volver a CTplan','desktop()','gold'))}
+function desktop(){stop('pc');a.currentTime=0;page.innerHTML='<img class="full" src="media/pc.png" alt="Escritorio de Selene en CTplan">'+spot('ZARA de LuX',11,17,9,21,'room()','on')+spot('Nueva colección',89,29,11,22,'room()')+spot('Abrir tienda',37,91,5,9,'room()')+spot('Mis caprichos',21,19,9,18,'room();cart()')+spot('Gestión de descargos',1,18,10,20,'pending()','on')+'<div class="top">'+btn('Cerrar PC','leavePC()')+'</div>'}
+function leavePC(){parent.postMessage('leavePC','*')}
+const job=JSON.parse(decodeURIComponent(location.hash.slice(1)||'{}'))
+let item=job.valid?'DX69':'',part=job.valid?'ZP01H001':''
+const field=(id,label,arr,val)=>'<select class="entry" id="'+id+'" aria-label="'+label+'" onchange="pickField(this)"><option value="">Elegir…</option>'+arr.map(x=>'<option '+(x===val?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+function pending(){
+ stop('chique')
+ const ok=job.valid,done=job.printed
+ page.innerHTML='<img class="full" src="media/chique.webp" alt="Gestión de descargos">'+
+ (ok?'<b class="entry" id="affected">DX69</b><b class="entry" id="part">ZP01H001</b><b class="entry" id="number">6969</b>':field('affected','Ítem afectado',['DX69','DX79','DY69','DY70'],item)+field('part','Componente',['ZP01H001','ZAPATER01H001','PS01H001','PEDROSANCHEZ'],part))+
+ (ok&&!done?job.paper?spot('CN Grillo',81,53.4,15.7,4.8,'printer(true)','on'):spot('Descargo',81,39.4,15.7,4.8,'printer(false)','on'):'')+
+ '<div class="pcfoot"><span class="guide">'+(done?'Descargo preparado':ok?job.paper?'Imprimir tarjetas · CN Grillo':'Imprimir Master Descargo · Descargo':'Selecciona el ítem afectado y el componente')+'</span>'+btn('Escritorio','desktop()')+btn('Cerrar PC','leavePC()')+'</div>'+spot('Cerrar aplicación',95,0,5,7,'desktop()')
+ if(!ok){$('#part').disabled=!item;$('#affected').focus()}
+}
+function pickField(el){
+ if(el.id==='affected'){item=el.value;part='';const next=$('#part');next.value='';next.disabled=!item;if(item)next.focus();return}
+ part=el.value;if(!item||!part)return
+ if(item==='DX69'&&part==='ZP01H001'){job.valid=true;parent.postMessage('valid','*');pending();return}
+ modal('<h2>Torrente</h2><p>¡Anda y ve a buscar a la cocina ese panel, a ver cómo se llama y de dónde se alimenta!</p>'+btn('Reintentar','pending()')+btn('Cerrar PC','leavePC()'))
+}
+function printer(red){
+ stop('printer')
+ page.innerHTML='<img class="full" style="object-fit:contain" src="../assets/'+(red?'174424':'172226')+'.webp" alt="Impresora">'+(red?'<div class="pcfoot"><span>¿Recoger la etiqueta?</span>'+btn('Sí','pickup(true)','gold')+btn('No','pending()')+'</div>':'<button class="lens" aria-label="Examinar el folio" onclick="sheet()">🔍</button><div class="top">'+btn('Volver','pending()')+'</div>')
+}
+function sheet(){
+ page.innerHTML='<img class="full" style="object-fit:contain;height:87%" src="../assets/folio.webp" alt="Folio del descargo"><div class="pcfoot"><span>¿Coger el folio del descargo?</span>'+btn('Sí, coger','pickup(false)','gold')+btn('No','pending()')+'</div>'
+}
+function pickup(red){
+ if(red){if(job.paper)parent.postMessage('red','*');return}
+ job.paper=true;parent.postMessage('paper','*');pending()
+}
+a.onplaying=()=>{if(mode==='room')controls()};document.addEventListener('click',sound);document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(d.innerHTML)closeBox();else if(mode==='pc')leavePC();else desktop()}})
+card(0)
+say('Torrente · ¡Anda! Selene tiene abierta su cuenta en Zara de Lux… Vamos a encargarle algo, que paga la casa, jejeje.')
+clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',6500)
+</script></html>
