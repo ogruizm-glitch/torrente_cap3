@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Torrente & Asociados · Capítulo III · V09</title>
+<title>Torrente & Asociados · Capítulo III · V10 ONLINE</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="cap3.css?v=808">
-</head>
+<style>
+#game #sync10{position:absolute;top:2%;right:2%;z-index:850;background:#26170def;color:#ffdc94;border:1px solid #d5ab66;border-radius:.65cqw;padding:.55cqw 1cqw;font:bold 1.35cqw Georgia;cursor:pointer}
+#game #sync10:disabled{pointer-events:none;opacity:1}
+#game #sync10:not(:disabled){background:#831d10;color:white}
+#game #modalbox:has(.localRank){max-height:92%;overflow:auto}
+</style></head>
 <body>
 <main id="game"  class="menu-open" data-hints="on" aria-label="Torrente & Asociados">
 <button id="wallet" class="pocket" title="Cartera · TIP" aria-label="Cartera · TIP" hidden></button><button id="recipe" class="pocket" title="Recetario" aria-label="Recetario" hidden></button><div id="scene">
@@ -103,11 +108,12 @@
 <button class="metal" id="skipIntro">Saltar vídeo</button>
 </div>
 
+<button id="sync10" disabled>Conectando…</button>
 <section id="cover" aria-label="Menú principal">
 <div class="title3">
 <div class="agency">Torrente <i>&amp;</i>
 <br>Asociados</div>
-<h1>Capítulo III · V09</h1>
+<h1>Capítulo III · V10 ONLINE</h1>
 <button id="newGame">Nueva partida</button>
 <button id="loadGame">Cargar partida</button>
 
@@ -144,7 +150,7 @@
 </script>
 <script src="musica28.js?v=909">
 </script>
-<script src="motor.js?v=909">
+<script src="motor.js?v=1010">
 </script>
 </body>
 </html>

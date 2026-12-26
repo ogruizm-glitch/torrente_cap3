@@ -79,22 +79,117 @@ const SCENES={
  E18B:scene('Váter abierto','E18B.webp',null,['E16','L',13,72]),
  E18:scene('Váter','E18.webp',null,['E16','L',13,72])
 };
-const prefix='torrente-cap3-v07:',aliasKey=prefix+'alias',rankKey=prefix+'ranking'
-let alias='INVITADO',scores=new Map(),storageOK=true
-try{
- alias=localStorage.getItem(aliasKey)||alias
- scores=new Map(JSON.parse(localStorage.getItem(rankKey)||'[]'))
-}catch{storageOK=false}
-const saveKey=()=>'torrente-cap3-v08:partida:'+alias
+const portal='https://ogruizm-glitch.github.io/'
+const api='https://lvquejtiuwifrmhlugyl.supabase.co/rest/v1/rpc/', publicKey='sb_publishable_-DWexzkogB95EpNRy_NPeQ_1yYE2WPo'
+let alias='',uid='',token='',revision=0,total=0,state=null,run='',events=[],queue=[],sending=null
+let ready=false,blocked=false,hints=0,sessionId='',durable=true,authLost=false
+const newId=()=>crypto.randomUUID()
+const pendingKey=()=> 'torrente-v10:pendiente:'+uid
+const saved=()=>state&&Object.hasOwn(SCENES,state.current)?structuredClone(state):null
+const toPortal=()=>location.assign(portal)
+async function rpc(name,body={},keepalive=false){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000)
+ try{
+  const res=await fetch(api+name,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal,keepalive,cache:'no-store'})
+  if(!res.ok){if(res.status===401)authLost=true;throw Error('HTTP '+res.status)}
+  const data=await res.text()
+  return data?JSON.parse(data):null
+ }finally{clearTimeout(timer)}
+}
+function persist(){
+ try{
+  if(queue.length)localStorage.setItem(pendingKey(),JSON.stringify(queue))
+  else localStorage.removeItem(pendingKey())
+  durable=true
+ }catch{durable=false}
+}
+function updateSync10(){
+ const label=blocked?'Conflicto de partida':authLost?'Sesión caducada':saveError?'Sin sincronizar':queue.length?'Guardando…':ready?alias+' · En línea':'Conectando…'
+ $('sync10').textContent=label
+ $('sync10').hidden=started&&!blocked&&!authLost&&!saveError
+ $('sync10').disabled=!(blocked||authLost||saveError)
+ $('overall').textContent=queue.length||blocked?'Puntos pendientes de sincronización':'Acumulado online · '+total+' ptos.'
+ $('newGame').disabled=!ready||blocked||authLost||!!queue.length
+ $('loadGame').disabled=!ready||blocked||authLost||!state
+ $('coverOptions').disabled=!ready
+}
+function retryDialog(){
+ if(blocked){
+  if(confirm('Existe una partida más reciente en la nube. ¿Descartar los cambios locales pendientes y cargar la de la nube?')){
+   try{localStorage.removeItem(pendingKey())}catch{}
+   location.reload()
+  }
+ }else if(authLost){
+  if(confirm(durable?'Vuelve a entrar con tu cuenta en el portal para sincronizar. ¿Ir al portal?':'No se pudo conservar una copia local. ¿Salir igualmente?'))toPortal()
+ }else if(ready)flush()
+ else location.reload()
+}
+function flush(){
+ if(sending)return sending
+ if(!queue.length||blocked||authLost)return Promise.resolve(!queue.length)
+ sending=(async()=>{
+  try{
+   while(queue.length){
+    const packet=queue[0]
+    const result=await rpc('to_c3_guardar',packet,true)
+    if(result?.conflict){blocked=true;setTimeout(retryDialog,100);return false}
+    if(result?.uid!==uid||result.revision!==packet.p_revision+1)throw Error('Respuesta inválida')
+    revision=result.revision;total=result.total;queue.shift();persist();saveError=false
+   }
+   return true
+  }catch{saveError=true;return false}
+  finally{sending=null;updateSync10()}
+ })()
+ return sending
+}
+function save(){
+ if(!ready||blocked||!started||opening||playing||clues.practice)return
+ state={current,clues:structuredClone(clues),run,write:newId(),when:Date.now()}
+ const tail=queue.at(-1)
+ if(queue.length>1&&tail.p_partida.run===run&&tail.p_eventos.length+events.length<=500){
+  tail.p_partida=state;tail.p_eventos.push(...events)
+ }else queue.push({p_uid:uid,p_revision:revision+queue.length,p_partida:state,p_eventos:events})
+ events=[];persist();updateSync10();flush()
+}
+async function heartbeat(){
+ if(!ready||authLost||blocked)return
+ try{await rpc('to_registrar',{p_capitulo:3,p_sesion:sessionId,p_activo:started&&!document.hidden,p_pistas:hints,p_escenario:started?(current==='DX69'?'E14':current):null,p_logros:[]},true)}
+ catch{if(authLost)updateSync10()}
+}
+async function connect(){
+ updateSync10()
+ try{
+  const session=JSON.parse(sessionStorage.getItem('torrente.portal.test.session.v1')||'null')
+  if(!session?.token||session.expires<=Date.now()){authLost=true;throw Error()}
+  token=session.token
+  const p=await rpc('to_c3_cargar')
+  if(!p?.uid||!p.alias){authLost=true;throw Error()}
+  uid=p.uid;alias=p.alias;revision=p.revision;total=p.total;state=p.state;sessionId=newId()
+  try{queue=JSON.parse(localStorage.getItem(pendingKey())||'[]')}catch{durable=false}
+  if(!Array.isArray(queue)||queue.some(q=>q.p_uid!==uid))throw Error()
+  if(queue.length){
+   state=queue.at(-1).p_partida
+   if(queue[0].p_revision!==revision&&queue[0].p_partida.write!==p.state?.write)blocked=true
+   else if(queue[0].p_partida.write===p.state?.write){queue.shift();persist()}
+  }
+  ready=true
+  $('sync10').onclick=retryDialog
+  updateSync10();flush();heartbeat()
+  setInterval(()=>{if(!document.hidden){heartbeat();flush()}},15000)
+  document.addEventListener('visibilitychange',()=>{heartbeat();flush()})
+  window.addEventListener('online',()=>flush())
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+  window.addEventListener('beforeunload',e=>{if(queue.length&&!durable){e.preventDefault();e.returnValue=''}})
+  if(blocked)retryDialog()
+ }catch{
+  saveError=true;updateSync10()
+  modal('Capítulo III · Online',authLost?'Entra en la agencia y confirma tu alias. Abre el capítulo desde esa misma pestaña.':'No se pudo leer la partida. Comprueba la conexión y la instalación del SQL de la V10.',[['Ir al portal',toPortal],['Reintentar',()=>location.reload()]],false)
+ }
+}
+
 const game=$('game'),ambient=$('masco'),video=$('introVideo');
 let current='E13',started=false,opening=false,labels=false,last='',bubble,playing=false,saveError=false;
 const free=()=>!mini&&started&&!opening&&!playing&&$('modal').hidden&&$('conversation').hidden;
-function save(){
- if(!started||opening||playing||clues.practice)return;
- try{localStorage.setItem(saveKey(),JSON.stringify({current,clues,when:Date.now()}));saveError=false}
- catch{saveError=true}
-}
-function saved(){try{const p=JSON.parse(localStorage.getItem(saveKey()));if(p&&Object.hasOwn(SCENES,p.current))return p}catch{}return null}
 function silent(){clearTimeout(bubble);$('dialog').hidden=true;$('dialog').textContent=''}
 function say(text,keep=false){
  silent();last=text;$('dialog').textContent=text;$('dialog').hidden=false;
@@ -104,6 +199,7 @@ function say(text,keep=false){
 function go(next){
  if(clues.blackout && !({E13:['E14A'],E14A:clues.revealed?['E14C']:[],E14C:['E14A']}[current]||[]).includes(next))return;
  if(free()&&((current==="E07"&&next==="E19")||(current==="E20"&&next==="E08")))return guard();if(free()&&SCENES[next])render(next)}
+
 function render(next){
  if(next==='E18'&&clues.lid)next='E18B';
  $('objective').hidden=true;
@@ -128,7 +224,7 @@ $('view').onclick=()=>{
  if(!free()||clues.blackout)return
  go(SCENES[current].pair)
 };
-$('portrait').onclick=()=>{if(free())say(detail?'Pulsa Salir para volver a la encimera.':nextHint())};
+$('portrait').onclick=()=>{if(free()){hints++;heartbeat();say(detail?'Pulsa Salir para volver a la encimera.':nextHint())}};
 $('radio').onclick=radio;
 $('objective').onclick=()=>$('objective').hidden=true;
 function btn(label,fn){
@@ -144,13 +240,13 @@ function modal(title,text,actions,closable=true){
 }
 function options(){
  const actions=[['Pantalla completa',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await game.requestFullscreen()}catch{modal('Pantalla completa','Tu navegador no admite esta opción.',[['Volver',options]])}}],[(labels?'Ocultar':'Mostrar')+' nombres de escenarios',()=>{labels=!labels;$('sceneinfo').hidden=!labels}],['Volver',hideModal]];
- if(started)actions.unshift(['Guardar partida',()=>{save();say(saveError?'El navegador no permite guardar aquí.':'Partida guardada en este dispositivo.')}]);
+ if(started)actions.unshift(['Guardar partida',async()=>{save();say(await flush()?'Partida guardada online.':'Guardado pendiente. Pulsa el aviso para revisar la conexión.')}]);
  else actions.unshift(['Clasificación · '+alias,()=>ranking()]);
  modal('Opciones','',actions);music28.controls($('modaltext'))
 }
 $('settings').innerHTML=icon('gear');$('exit').innerHTML=icon('exit');
 $('settings').onclick=()=>{if(free())options()};$('coverOptions').onclick=options;
-$('exit').onclick=()=>{if(free()){save();modal('Salir',saveError?'El navegador no ha podido guardar el progreso.':'Se ha guardado la partida en este dispositivo.',[['Volver al menú',cover],['Continuar jugando',hideModal]])}};
+$('exit').onclick=()=>{if(free()){save();modal('Salir','El progreso se sincroniza con tu cuenta.',[['Volver al menú',cover],['Continuar jugando',hideModal]])}};
 let replyTimer;
 function endTalk(){clearTimeout(replyTimer);if(calling){calling=false;render(current)}
  $('conversation').hidden=true;game.classList.remove('conversing');$('choices').replaceChildren();silent();
@@ -238,8 +334,7 @@ function award(kind,once){
  parts[bucket]+=n
  clues.points=(clues.points||0)+n
  if(!clues.practice){
-  scores.set(alias,(scores.get(alias)||0)+n)
-  try{localStorage.setItem(rankKey,JSON.stringify([...scores]))}catch{storageOK=false}
+  events.push({id:newId(),code:once||kind})
  }
  displayScore()
  save()
@@ -249,7 +344,7 @@ function showResults(){
  for(const key of ['episode','games','losses','bonus'])$(key+'Sum').textContent=parts[key]+' ptos.'
  $('runSum').textContent=clues.points+' ptos.'
  $('playerName').textContent=alias
- $('overall').textContent=clues.practice?'Partida de prueba · No suma al acumulado':'Acumulado local · '+(scores.get(alias)||0)+' ptos.'
+ updateSync10();flush()
  $('cover').hidden=true
  $('report').hidden=false
  $('rankNow').focus()
@@ -260,12 +355,18 @@ function leaveResults(){
 }
 $('rankNow').onclick=()=>{leaveResults();ranking()}
 $('backMenu').onclick=leaveResults
-function ranking(){
- modal('Clasificación local',storageOK?'Acumulado en este navegador':'Sin almacenamiento permanente',[
-  ['Cambiar alias',changePlayer],['Volver al menú',hideModal]])
+async function ranking(){
+ modal('Clasificación · Capítulo III','Consultando puntos…',[['Actualizar',ranking],['Volver al menú',hideModal]])
+ const box=$('modaltext'),stamp=box.firstChild
+ await flush()
+ let rows
+ try{rows=await rpc('to_clasificacion_v10');if(!Array.isArray(rows))throw Error()}
+ catch{if(box.firstChild===stamp)box.textContent='No se pudo consultar la clasificación.';return}
+ if(box.firstChild!==stamp)return
  const table=document.createElement('table')
  table.className='localRank'
- const list=[...scores].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
+ const list=rows.filter(r=>r.jugado3).map(r=>[r.alias,Number(r.puntos3)]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))
+ box.textContent=queue.length?'Hay puntos sin sincronizar.':list.length?'':'Todavía no hay resultados.'
  let place=0
  for(const [i,[name,total]] of list.entries()){
   if(!i||list[i-1][1]!==total)place=i+1
@@ -277,20 +378,6 @@ function ranking(){
   table.append(tr)
  }
  $('modaltext').append(table)
-}
-function changePlayer(){
- function accept(){
-  const name=input.value.trim().toUpperCase()
-  if(!/^[A-ZÁÉÍÓÚÜÑ0-9_-]{1,16}$/.test(name))return changePlayer()
-  alias=name
-  try{localStorage.setItem(aliasKey,alias)}catch{storageOK=false}
-  cover()
- }
- modal('Alias del detective','De 1 a 16 letras o números, sin espacios.',[['Guardar alias',accept],['Cancelar',hideModal]])
- const input=document.createElement('input')
- input.maxLength=16;input.value=alias;input.className='aliasInput';input.setAttribute('aria-label','Alias')
- $('modaltext').append(input);input.focus();input.select()
- input.onkeydown=e=>{if(e.key==='Enter')accept()}
 }
 
 function remember(key){clues[key]=true;save()}
@@ -477,7 +564,7 @@ function moreTargets(){
  }
 }
 window.addEventListener('message',e=>{
- if(!mini||e.source!==$('mini').contentWindow)return
+ if(!mini||e.source!==$('mini').contentWindow||e.origin&&e.origin!==location.origin)return
  if(finalStage){
   if(e.data==='selene-touch')award('touch')
   if(e.data?.type==='selene'&&e.data.action==='continuar'){
@@ -539,12 +626,12 @@ function cover(){
  window.finalMusic30=true;
  detail=false;
  hideModal();endTalk();ambient.pause();ambient.hidden=true;started=false;opening=false;
- game.classList.add('menu-open');$('cover').hidden=false;$('loadGame').disabled=!saved();music28.update()
+ game.classList.add('menu-open');$('cover').hidden=false;$('loadGame').disabled=!saved();music28.update();updateSync10();heartbeat()
 }
-function enter(){displayScore();$('points').hidden=false;window.finalMusic30=false;music28.update();game.classList.remove('menu-open');$('cover').hidden=true;started=true}
-function start(){clues={};enter();opening=true;playClip('00',()=>{render('E13');mascoTalk(true)})}
+function enter(){displayScore();$('points').hidden=false;window.finalMusic30=false;music28.update();game.classList.remove('menu-open');$('cover').hidden=true;started=true;heartbeat()}
+function start(){run=newId();events=[];clues={};enter();opening=true;playClip('00',()=>{render('E13');mascoTalk(true)})}
 $('newGame').onclick=()=>saved()?modal('Nueva partida','Al completar la conversación inicial se sustituirá la partida guardada del capítulo III.',[['Comenzar',start],['Cancelar',hideModal]]):start();
-$('loadGame').onclick=()=>{const p=saved();if(p){clues=p.clues||{};enter();render(p.current);if(clues.passage)passage()}};
+$('loadGame').onclick=()=>{const p=saved();if(p){run=p.run;events=[];clues=p.clues||{};enter();render(p.current);if(clues.passage)passage()}};
 $('coverExit').onclick=()=>modal('Salir','¿Volver al portal general de Torrente & Asociados?',[['Ir al portal',()=>location.href='https://ogruizm-glitch.github.io/'],['Cancelar',hideModal]]);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('report').hidden)return leaveResults();if(finalStage)return;if(mini)return closeMini();if(!$('modal').hidden){if(!$('modal').querySelector('.close').hidden)hideModal()}else if(detail)go('E14B');else if(free()&&['DX69','E14C'].includes(current))go(current==='DX69'?'E14':'E14A');else if(free())options()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ambient.pause();if(playing)video.pause()}else if(started&&!mini&&!calling&&!playing&&!clues.blackout&&['E13','E15'].includes(current))ambient.play().catch(()=>{})});
@@ -601,3 +688,5 @@ function passage(){
   f.hidden=false;f.focus()
  },5000)
 }
+
+connect()
