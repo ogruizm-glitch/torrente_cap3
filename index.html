@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Torrente & Asociados · Capítulo III · V09</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="cap3.css?v=808">
+</head>
+<body>
+<main id="game"  class="menu-open" data-hints="on" aria-label="Torrente & Asociados">
+<button id="wallet" class="pocket" title="Cartera · TIP" aria-label="Cartera · TIP" hidden></button><button id="recipe" class="pocket" title="Recetario" aria-label="Recetario" hidden></button><div id="scene">
+<img id="backdrop" alt="">
+<video id="masco" playsinline loop preload="none" hidden>
+</video>
+<div id="shade">
+</div>
+<div id="hotspots">
+</div>
+</div>
+<div id="brand" class="metal">
+<b>TORRENTE &amp; ASOCIADOS</b>
+<span>CAPÍTULO III</span>
+</div>
+<div id="sceneinfo" aria-live="polite">
+</div>
+<div id="top"><div id="points" hidden aria-live="polite"></div>
+<button class="metal" id="settings" title="Configuración" aria-label="Configuración">
+</button>
+<button class="metal" id="exit" title="Salir" aria-label="Salir">
+</button>
+</div>
+<section id="nav" hidden aria-label="Destinos disponibles">
+<div id="navhead">
+<strong>¿Adónde vamos, jefe?</strong>
+<button id="navclose" aria-label="Cerrar destinos">×</button>
+</div>
+<div id="destinations">
+</div>
+</section>
+<footer id="toolbar">
+<button id="portrait" aria-label="Torrente: pista completa">
+<img src="assets/UI_TORRENTE.png" alt="Torrente">
+</button>
+<div id="commands">
+<div id="dialog" hidden class="metal" aria-live="polite">¿Qué hacemos ahora, jefe?</div>
+<div id="actions">
+<button id="view" class="metal action" aria-label="Girarse">
+</button>
+</div>
+</div>
+<div id="inventory">
+<strong>Inventario</strong>
+<div id="slots">
+<button class="inv-arrow" disabled aria-label="Anterior">‹</button>
+<div class="slot"><button id="radio" title="TETRA · Agenda" aria-label="TETRA">TETRA</button>
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<div class="slot">
+</div>
+<button class="inv-arrow" disabled aria-label="Siguiente">›</button>
+</div>
+</div>
+</footer>
+<div id="toast" role="status" hidden>
+</div>
+<div id="modal" hidden>
+<div id="modalbox" class="metal" role="dialog" aria-modal="true" aria-labelledby="modaltitle">
+<button class="close" aria-label="Cerrar">×</button>
+<h2 id="modaltitle">
+</h2>
+<div id="modaltext">
+</div>
+<div id="modalactions">
+</div>
+</div>
+</div>
+<section id="conversation" hidden>
+<p id="speech" aria-live="polite">
+</p>
+<div id="choices">
+</div>
+</section>
+<div id="intro" hidden>
+<video id="introVideo" playsinline preload="metadata">
+</video>
+<button class="metal" id="introStart" hidden>Comenzar aventura</button>
+<button class="metal" id="skipIntro">Saltar vídeo</button>
+</div>
+
+<section id="cover" aria-label="Menú principal">
+<div class="title3">
+<div class="agency">Torrente <i>&amp;</i>
+<br>Asociados</div>
+<h1>Capítulo III · V09</h1>
+<button id="newGame">Nueva partida</button>
+<button id="loadGame">Cargar partida</button>
+
+<button id="coverOptions">Opciones</button>
+<button id="coverExit">Salir</button>
+</div>
+</section>
+<button id="objective" hidden class="metal">Nuevo objetivo · Buscar una receta para Selene ×</button>
+
+<audio id="success" preload="auto" src="assets/exito.mp3"></audio>
+<section id="victory" hidden role="status"><small>TORRENTE &amp; ASOCIADOS</small><strong>Capítulo III<br>conseguido</strong><span>¡NO TE VAYAS, QUE AÚN HAY DIVERSIÓN!</span><em>¡Felices 30, Selene!</em></section>
+<section id="report" hidden aria-label="Puntuación del capítulo III">
+ <div class="agent8"><b>Torrente <i>&amp;</i><br>Asociados</b><img alt="" src="assets/UI_TORRENTE.png"></div>
+ <div class="sheet8">
+  <small>EXPEDIENTE &nbsp; / &nbsp; CAPÍTULO III</small>
+  <h2 id="playerName"></h2>
+  <dl>
+   <dt>EPISODIO RESUELTO</dt><dd id="episodeSum"></dd>
+   <dt>JUEGOS</dt><dd id="gamesSum"></dd>
+   <dt>PENALIZACIONES</dt><dd id="lossesSum"></dd>
+   <dt>BONIFICACIONES</dt><dd id="bonusSum"></dd>
+   <dt>TOTAL PARTIDA</dt><dd id="runSum"></dd>
+  </dl>
+  <div id="overall"></div>
+  <div class="reportButtons"><button id="rankNow">Ver clasificación</button><button id="backMenu">Volver al menú</button></div>
+ </div>
+</section>
+<iframe id="mini" hidden title="Minijuego del baño" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</main>
+<div id="rotate">Gira el dispositivo para jugar en horizontal.</div>
+<script src="audio28.js">
+</script>
+<script src="assets/ruisenor.js">
+</script>
+<script src="musica28.js?v=909">
+</script>
+<script src="motor.js?v=909">
+</script>
+</body>
+</html>

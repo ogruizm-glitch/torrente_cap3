@@ -1,0 +1,102 @@
+#brand span{position:absolute;inset:53% 30% 0;display:grid;place-items:center;background:linear-gradient(175deg,#efb429,#ffe49a 50%,#e0a127);color:#281501;font:900 italic 2.15cqw/1 Georgia;letter-spacing:.07em;clip-path:polygon(2% 2%,100% 0,98% 97%,0 100%)}
+#masco{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#game #cover{background:linear-gradient(90deg,rgba(10,6,3,.99),rgba(17,9,3,.93) 25%,rgba(22,12,4,.65) 39%,transparent 57%),url('assets/E13.webp') center/cover;border:2px solid #b17e35;border-radius:1cqw;overflow:hidden}
+.title3{height:100%;width:41%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.9cqw;text-align:center}
+.agency{font:900 italic 5.3cqw/.92 Georgia,serif;letter-spacing:-.06em;text-transform:uppercase;color:#ffd675;text-shadow:0 .25cqw #853d0e,0 .5cqw 1cqw black}
+.agency i{font-size:.77em}
+.title3 h1{font:700 2cqw Georgia;letter-spacing:.14em;text-transform:uppercase;color:#ffefc8;margin:1.6cqw 0 2cqw;border-block:1px solid #be9047;padding:.7cqw 2cqw}
+#game #cover .title3 button{position:static;width:67%;height:auto;min-height:4.7cqw;padding:.55cqw;border:1px solid #c6934d;background:linear-gradient(#402a18dd,#1d120ad9);font:bold 2.05cqw Georgia;color:#ffebbe}
+#game #cover .title3 #newGame,#game #cover .title3 button:hover{background:linear-gradient(#ffe49c,#d79637);color:#301d07}
+#game #cover .title3 button:disabled{opacity:.55}
+#game #modal{z-index:300}
+#game #introStart{z-index:7}
+#game.playing #top,#game.playing #sceneinfo,#game.playing #hotspots,#game.playing #toolbar{visibility:hidden!important}
+#game.conversing #top{visibility:hidden}
+#game.conversing #toolbar button{pointer-events:none}
+#game #speech:empty{visibility:hidden}
+#game #sceneinfo{pointer-events:none}
+#game #conversation #choices:empty{visibility:hidden}
+#game #conversation #choices button{min-height:3.85cqw}
+#game #conversation #choices.next button:before{content:none}
+#game #conversation #choices.next button{text-align:center}
+#game #hotspots .direction30.E08{left:10%;transform:none}
+#game .hotspot:not(.navigation-hotspot){opacity:.82}
+#game .hotspot:not(.navigation-hotspot):hover{opacity:1}
+#game #modalbox{width:min(60%,590px);font-size:clamp(12px,1.55cqw,20px)}
+#game #modal .close{min-width:3cqw;min-height:3cqw}
+#game #modalactions button{min-height:3.7cqw}
+
+#game #modal.coffee{justify-items:end;background:linear-gradient(90deg,transparent 35%,#11090580)}
+#game #modal.coffee #modalbox{width:39%;margin-right:3%;border-radius:1cqw}
+#game #modal.coffee h2{font-size:max(16px,2.7cqw);line-height:1.15}
+#game #modal.coffee #modalactions{grid-template-columns:1fr 1fr;gap:1cqw}
+#game #modal.coffee #modalactions button{font:bold max(16px,2.5cqw) Arial;min-height:42px}
+#mini{position:absolute;inset:0;width:100%;height:100%;border:0;background:#100b08;z-index:500}
+#game #radio{display:flex;align-items:end;justify-content:center;width:100%;height:100%;font:bold 1cqw Arial;color:#ffdd88;background:linear-gradient(transparent 62%,#211302 80%),url('assets/O34.webp') center top / auto 88% no-repeat;border:0;text-shadow:0 1px 2px black;padding:.1cqw}
+#game #radio:hover{filter:brightness(1.3)}
+#game .detailExit,#game #objective{position:absolute;right:1.6%;bottom:3%;font:bold max(15px,2.1cqw) Arial;color:#ffebbe;pointer-events:auto;padding:.45em 1.1em;min-height:38px}
+#game #objective{bottom:15%;width:35%;font-size:1.8cqw;z-index:9}
+#game.conversing #objective,#game.menu-open #objective,#game.playing #objective{display:none}
+#game #dialog,#game #speech,#game #choices button{font-size:2.5cqw}
+#game #dialog{overflow-y:auto;max-height:30cqw;touch-action:pan-y}
+#game #modalactions button{font:bold max(14px,1.9cqw) Arial}
+#game #modalbox{touch-action:pan-y}
+#game:has(#mini:not([hidden])){width:min(100vw,177.777dvh);aspect-ratio:16/9}
+#game:has(#mini:not([hidden])) > :not(#mini){visibility:hidden!important}
+#game:has(#mini:not([hidden])) #mini{visibility:visible}
+#game .ingredient{display:block;width:100%;height:100%;border:0;background:transparent center/contain no-repeat;cursor:pointer}
+#game .ingredient:hover{filter:brightness(1.3)}
+#game .pocket{position:absolute;top:7%;height:5cqw;width:4cqw;border:0;cursor:pointer;background:transparent center/contain no-repeat;filter:drop-shadow(0 1px 3px #000);z-index:12}
+#game #wallet{left:1%;background-image:url(assets/tip.webp)}
+#game #recipe{left:5.7%;background-image:url(assets/item0.webp)}
+#game.playing .pocket,#game.conversing .pocket,#game.menu-open .pocket{display:none}
+#game #modalbox:has(#modaltext img){max-height:95%;overflow:auto}
+#game .pocket{top:1.6%;height:4.9cqw;filter:drop-shadow(0 .15cqw .22cqw black)}
+#game #recipe{background-image:url(assets/item0.webp);width:6.5cqw}
+#game #modalbox:has(img[src$="entrada.webp"],img[src$="salida.webp"]){width:86%;display:grid;grid-template-columns:58% 1fr;gap:1cqw;align-items:center}
+#game #modalbox:has(img[src$="entrada.webp"],img[src$="salida.webp"]) #modaltext{grid-column:1;grid-row:1/3}
+#game #modalbox:has(img[src$="entrada.webp"],img[src$="salida.webp"]) #modaltitle{grid-column:2;align-self:end;font-size:2.7cqw}
+#game #modalbox:has(img[src$="entrada.webp"],img[src$="salida.webp"]) #modalactions{grid-column:2;align-self:start;grid-template-columns:repeat(auto-fit,minmax(10cqw,1fr))}
+#game #modaltext img:is([src$="entrada.webp"],[src$="salida.webp"]){height:30cqw!important}
+
+#game .selectedTIP{outline:.29cqw solid gold;outline-offset:-.3cqw;filter:brightness(1.25)}
+#game #victory{position:absolute;inset:0;z-index:600;background:linear-gradient(90deg,#120804fa,#190b06e0 42%,#15080322 85%),url('assets/E14C.png') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6%;color:#ffd27c;text-shadow:0 .25cqw .5cqw #000;font: bold 1.8cqw Georgia;gap:2cqw;letter-spacing:.14em}
+#game #victory[hidden]{display:none}
+#victory strong{font: bold 7cqw/.98 Georgia;color:#fff4ce;letter-spacing:-.03em}
+#victory span{border-block:1px solid #d5ab66;padding:1cqw 0}
+#victory em{font:italic 3.2cqw Georgia;color:#ffc6d1;letter-spacing:0}
+
+#game #cover #scoreMenu,#points{position:absolute;top:3%;right:2%;border:1px solid #d5ab66;border-radius:.65cqw;background:#1a1109eb;color:#ffde9a;padding:.7cqw 1.15cqw;font:bold 1.6cqw Georgia;cursor:pointer}
+#game #cover #scoreMenu:before{content:'Clasificación · '}
+#game #cover #scoreMenu:hover{color:white;border-color:white}
+#points{z-index:6;top:auto;bottom:17%;right:1%;font-size:1.28cqw;pointer-events:none}
+#points[hidden],#game.playing #points,#game.conversing #points{display:none}
+.localRank{width:100%;border-collapse:collapse;font:700 1.65cqw Georgia;color:#ffebbe}
+.localRank td{padding:.5cqw;border-bottom:1px solid #976d35;text-align:left}
+.localRank td:last-child{text-align:right}
+.localRank .mine{background:#ffdf92;color:#281607}
+.aliasInput{font:700 2cqw Arial;text-align:center;padding:.5cqw;max-width:95%}
+#game #cover #scoreMenu{left:auto;width:auto;height:auto;max-width:53%;line-height:1.25;color:#ffde9a;z-index:3}
+#game #top{opacity:1;align-items:center}
+#game #top #points{position:static;font:700 1.65cqw Georgia;letter-spacing:.015em;white-space:nowrap;line-height:1;padding:.72cqw 1cqw;box-shadow:0 .2cqw .65cqw #0009}
+#game #hotspots .direction30:is(.E14,.E15){top:100%;bottom:auto;transform:none;padding:.28em .45em;background:#211307e8;border:1px solid #deb870;border-radius:.35em;font-size:1.75cqw;color:#ffe4a3}
+#game .direction30.E15{left:0}
+#game .direction30.E14{left:auto;right:0}
+#game #victory span{font-size:1.9cqw;letter-spacing:.06em}
+#report[hidden]{display:none}
+#report{position:absolute;inset:0;display:grid;grid-template-columns:37% 63%;align-items:center;z-index:650;overflow:hidden;background:linear-gradient(90deg,#2b1306a6,#140c08e8 50%),url(assets/E13.webp) center/cover;color:#ffdfa0;font-family:Georgia,serif}
+.agent8{height:100%;position:relative;text-align:center;background:radial-gradient(ellipse at 50% 70%,#de952966,transparent 65%)}
+.agent8 b{position:absolute;left:0;right:0;top:8%;text-transform:uppercase;font:italic 900 4.1cqw/.96 Georgia;letter-spacing:-.06em;text-shadow:0 .22cqw #783408,0 .5cqw 1cqw #000}
+.agent8 img{position:absolute;bottom:-13%;left:50%;height:84%;transform:translateX(-50%);filter:drop-shadow(.8cqw .5cqw 1cqw #0009)}
+.sheet8{margin-right:5cqw;padding:3.3cqw;background:linear-gradient(130deg,#392316fa,#170e09fc);border:.18cqw solid #daa458;outline:1px solid #936437;outline-offset:-.76cqw;box-shadow:0 1cqw 3cqw #0008;border-radius:1.6cqw}
+.sheet8 small{font:bold 1.35cqw Arial;letter-spacing:.18em;color:#e5ad5d}
+.sheet8 h2{color:#fff3d4;font:bold 3.65cqw Georgia;margin:.8cqw 0;overflow-wrap:anywhere}
+.sheet8 dl{display:grid;grid-template-columns:auto 1fr;margin:1.5cqw 0 1cqw;font:bold 1.85cqw Arial;color:#ffeac4}
+.sheet8 :is(dt,dd){margin:0;border-top:1px solid #a87d4a66;padding:1.15cqw 0}
+.sheet8 dd{text-align:right;font-variant-numeric:tabular-nums}
+#lossesSum{color:#ff9880}
+.sheet8 :is(dt,dd):last-of-type{font:bold 2.5cqw Georgia;color:#ffd47e;border-top:.2cqw solid #e1ae65}
+#overall{font:italic 1.65cqw Georgia;text-align:right}
+.reportButtons{display:flex;gap:1cqw;margin-top:2.6cqw}
+.reportButtons button{flex:1;padding:1.1cqw 0;border:.13cqw solid #dfb065;border-radius:.6cqw;background:#2e1d10;color:#ffedc8;font:bold 1.92cqw Georgia;cursor:pointer}
+.reportButtons #rankNow,.reportButtons button:hover{background:linear-gradient(#ffe69e,#d69741);color:#281606}

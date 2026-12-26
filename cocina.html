@@ -1,0 +1,325 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MasterChef Torrente V2.3 · Cumpleaños de Selene</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;background:#090705;color:#fff4db;font:500 2cqw Arial,sans-serif;display:grid;place-items:center}
+main{width:min(100vw,177.77vh);width:min(100vw,177.77dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:linear-gradient(#160c05a0,#160c0580),url(assets/item17.webp) center/cover}
+button{color:inherit;font:inherit;font-weight:bold;cursor:pointer;border:1px solid #b78443;border-radius:.75cqw;padding:.7cqw 1.15cqw;background:linear-gradient(#38261c,#170f0b);touch-action:manipulation;box-shadow:0 .25cqw .6cqw #0005}
+button:active{transform:translateY(.2cqw)}button:focus-visible{outline:3px solid white}
+@media(hover:hover){button:hover{border-color:white;filter:brightness(1.2)}}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:center;gap:1cqw}
+header{height:6cqw;background:#140e0bf7;border-bottom:1px solid #d5a44c;padding:0 2cqw;justify-content:space-between;font-size:1.75cqw}
+strong,h1,h2{font-family:Georgia,serif;color:#ffcf77}strong{font-size:2.1cqw}nav{gap:1.3cqw;font-size:1.48cqw;color:#c6ae90}nav b{padding:.75cqw 0;border-bottom:.22cqw solid transparent}.active{color:#ffd27b;border-color:#ffc451}.done{color:#addb93}
+section{height:40cqw;display:flex;justify-content:center;align-items:center;font-size:2cqw}
+.panel{background:linear-gradient(115deg,#241811fa,#110d0aec);border:.14cqw solid #cd994e;box-shadow:0 1cqw 3cqw #0008,inset 0 0 0 .4cqw #ffffff07;border-radius:1.2cqw;text-align:center;padding:1.7cqw}
+h1,h2,p{margin:0}h1{font-size:5cqw;line-height:1.04}h2{font-size:2.9cqw}p{line-height:1.28;margin:1cqw auto}.tag{color:#ffcb78;font-size:1.45cqw;letter-spacing:.23cqw;text-transform:uppercase;font-weight:bold}
+.cta,.sel{background:linear-gradient(#ffe69e,#dfa140);color:#281408;border-color:#ffe8b0}.cta{padding:1cqw 2.4cqw}
+footer{height:10.25cqw;background:#130c08f7;border-top:1px solid #deab60;padding:0 2cqw 0 13cqw;position:relative;justify-content:space-between;font-size:2.18cqw;line-height:1.1}
+footer img{position:absolute;width:12cqw;left:.35cqw;top:-2.1cqw;pointer-events:none}footer button{font-size:1.7cqw;flex:none}small{font-size:1.45cqw;color:#ffc96d;display:block;font-weight:bold;margin-bottom:.3cqw}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65cqw;width:57cqw}
+.food{display:flex;position:relative;align-items:center;gap:.45cqw;text-align:left;font-size:1.68cqw;height:10.4cqw;padding:.4cqw}
+.food img{width:7.6cqw;height:8.6cqw;object-fit:contain;filter:drop-shadow(0 .3cqw .35cqw #0006)}.food.sel:after{content:'✓';position:absolute;top:-.25cqw;right:.3cqw;font-size:2.4cqw;color:#385220}
+.stack{display:grid;gap:.7cqw}.big{font-size:3.4cqw;font-family:Georgia;color:#ffc969}
+#reader{position:absolute;inset:0;background:#0b0806;z-index:5;display:none;font-size:1.8cqw;text-align:center}#reader.open{display:block;overflow:auto;touch-action:pan-y}#paper{height:49cqw;overflow:auto;touch-action:pan-x pan-y;display:block}#paper img{height:100%;display:block;margin:auto;cursor:zoom-in}#paper.zoom img{height:200%;cursor:zoom-out}#reader .row{height:7cqw}
+.hero{width:39cqw;height:32cqw;border-radius:1cqw;background:url(assets/item0.webp) left center/200% 100%;transform:rotate(-3deg);box-shadow:0 1cqw 2cqw #0009}
+.track{height:4cqw;margin:2cqw auto;border-radius:2cqw;background:linear-gradient(90deg,#9d3425,#e19b36 37%,#55914e 37% 63%,#e19b36 63%,#9d3425);position:relative;border:.18cqw solid #ffdc8c}
+#needle{position:absolute;background:white;width:.8cqw;height:5.4cqw;top:-.8cqw;box-shadow:0 0 .6cqw black;border-radius:.4cqw;transform:translateX(-50%)}
+.board{width:43cqw;height:28cqw;text-align:center;background:repeating-linear-gradient(90deg,#bc834c,#e8b279 5cqw,#a97139 5.2cqw);border:.6cqw solid #ae7546;border-radius:3cqw;box-shadow:inset 0 0 4cqw #482002;position:relative}
+.board img{height:92%;width:92%;object-fit:contain}.cut{position:absolute;top:15%;height:70%;width:6cqw;padding:0;background:none;border:0;box-shadow:none}.cut:before{content:'';position:absolute;top:0;bottom:0;border-left:.38cqw dashed white;filter:drop-shadow(0 0 .25cqw #000)}.cut b{position:absolute;top:-2cqw;left:1cqw;background:#301c0e;border:1px solid gold;width:4cqw;line-height:4cqw;border-radius:50%}.cut.ok:before{border-left:.45cqw solid #453119}.cut.ok b{background:#43672a}
+#dish{width:43cqw;height:32cqw;display:block}.pop{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-2cqw)}}.error{color:#ffb5a2}.pulse{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.55}}
+@media(orientation:portrait){body:after{content:'Gira el móvil para jugar en horizontal';position:absolute;bottom:12vh;font-size:4vw;color:#ffcf77}}
+main{font:500 1.95cqw Arial,sans-serif}
+header{height:5.7cqw;padding:0 1.4cqw;gap:1cqw}header strong{margin-right:auto}button{padding:.75cqw 1.2cqw}
+section{height:42cqw;position:relative}footer{height:8.55cqw;font-size:1.9cqw;padding-right:2cqw}
+.scene{position:absolute;inset:0;background-size:100% 100%;background-position:center}
+#belt{display:flex;gap:.45cqw;align-items:center;width:100%;height:100%}
+.slot{width:9.55%;height:7.3cqw;border:1px solid #815e38;border-radius:.65cqw;background:#2c1e14;padding:.2cqw;position:relative}
+.slot img,.object img,.gameimg{object-fit:contain;width:100%;height:100%;display:block}
+.slot img{filter:drop-shadow(0 0 .1cqw #fff)}.slot span{font-size:1.18cqw;position:absolute;bottom:.2cqw;left:0;right:0;background:#130b07bb}
+.slot:empty{opacity:.55}
+.hot,.object,.lever{position:absolute;transform:translate(-50%,-50%);padding:0}
+.hot{display:flex;align-items:center;gap:.5cqw;background:#17100cdc;color:#fff4db;font-size:1.66cqw;padding:.7cqw 1cqw;border-radius:2cqw;border-color:#ffe8a9}
+.hot:before{content:'';border:.3cqw solid #ffd678;border-radius:100%;width:1.25cqw;height:1.25cqw;box-shadow:.8cqw .8cqw 0 -.58cqw #ffd678;margin-right:.45cqw}
+.hot:active,.lever:active,.object:active{transform:translate(-50%,-50%) scale(.97)}
+.shelf{position:absolute;display:flex;justify-content:space-evenly;align-items:flex-end;border-bottom:.8cqw solid #b78450;background:linear-gradient(110deg,#301e12,#835633);box-shadow:inset 0 .7cqw 2cqw #1007,0 .6cqw 1cqw #0006}
+.shelf.cold{background:linear-gradient(120deg,#5d7791,#c8e0f9);border-color:#dde9fb}
+.object{position:relative;background:none;box-shadow:none;border:0;transform:none;height:96%;padding:.3cqw;filter:drop-shadow(.15cqw .3cqw .3cqw #0008)}
+.object:active,.object:hover{transform:scale(1.05);filter:drop-shadow(0 0 .4cqw gold)}
+.sceneaside{position:absolute;top:2cqw;right:1.4cqw;width:20cqw;display:grid;gap:1cqw;font-size:1.8cqw}.sceneaside .panel{font-size:1.7cqw}
+.pick{width:23cqw;height:8cqw;text-align:left;display:flex;align-items:center;gap:.6cqw;font-size:1.65cqw}.pick img{width:7cqw;height:100%;object-fit:contain}
+.device{height:38cqw;width:67cqw;position:relative;background-size:100% 100%;border:1px solid #cc9744;border-radius:1cqw;overflow:hidden}
+.lever{height:6cqw;width:6cqw;border:.3cqw solid #332a21;border-radius:50%;background:radial-gradient(#787067,#dedad1 58%,#423533 65%);box-shadow:.2cqw .3cqw .5cqw #0009}
+.lever i{display:block;width:100%;height:100%;background:linear-gradient(#902814 40%,transparent 40%) center top/.55cqw 100% no-repeat}
+.pan{position:absolute;width:37%;height:38%;clip-path:polygon(5% 49%,7% 37%,12% 29%,19% 23%,29% 21%,36% 24%,42% 31%,46% 41%,46% 49%,89% 49%,91% 52%,90% 58%,46% 58%,43% 68%,36% 77%,27% 81%,18% 79%,10% 70%,5% 59%)}
+.burn{position:absolute;width:19%;height:32%;border-radius:100%;border:.22cqw dashed #fff8;background:#0002;transform:translate(-50%,-50%);font-size:2cqw;text-shadow:0 1px 3px black}
+.burn.on{box-shadow:0 0 2cqw #ff491a,inset 0 0 2cqw red;background:#f402}
+.burn:active{transform:translate(-50%,-50%)}
+.steam{position:absolute;font:bold 4cqw Georgia;filter:blur(.12cqw);animation:fog 1.45s ease-out infinite;pointer-events:none}
+@keyframes fog{to{opacity:0;transform:translateY(-8cqw) scale(1.65)}}
+.tray{position:absolute;left:23%;width:40%;top:48%;height:25%;clip-path:polygon(13% 0,88% 0,95% 91%,90% 97%,10% 97%,5% 91%);animation:pop .4s}
+.digit{display:inline-block;width:4.7cqw;height:10cqw;background-size:575% 192%;background-repeat:no-repeat;filter:drop-shadow(0 .2cqw .2cqw #0007);clip-path:inset(5% 4% 1% round 1.2cqw)}
+#reader{font-size:1.65cqw}.pageNote{font:1.65cqw/1.26 Georgia;text-align:left;background:#fff0c7;color:#36230d;padding:2cqw;border-radius:.6cqw}
+#paper img{max-width:100%;object-fit:contain}#paper.zoom img{max-width:none}
+.digit{width:4.15cqw;background-size:633.33% 173.3%;clip-path:polygon(0 10%,50% 0,100% 10%,100% 70%,65% 76%,59% 100%,41% 100%,35% 76%,0 70%)}
+.object img{max-height:100%;min-height:0}.slot img{padding-bottom:.8cqw}
+.slot span{white-space:nowrap}.shelf{border-radius:.5cqw;border-top:.25cqw solid #fff4;box-shadow:inset 0 .45cqw 2cqw #1007,0 .45cqw .65cqw #0006}
+.sceneaside{right:.6cqw;width:19.5cqw}.sceneaside .panel{width:100%!important}
+.pick{height:7.6cqw}#paper img{user-select:none}button{-webkit-tap-highlight-color:transparent}
+.device .pot{position:absolute;width:37%;height:43%;pointer-events:none;filter:drop-shadow(.3cqw .6cqw .4cqw #1009);z-index:2}
+.pot img{width:100%;height:100%}
+.pot .grains{position:absolute;left:15%;top:33%;width:30%;height:21%;border-radius:50%;background:radial-gradient(ellipse,#ffe2a5 0 25%,#995721 33%,transparent 50%) 0 0/.55cqw .48cqw;opacity:.86}
+.pot .boil{position:absolute;left:14%;top:31%;width:35%;height:26%;border-radius:50%;background:radial-gradient(circle,#fff6 18%,#fffa 27%,transparent 39%) 0 0/.97cqw .85cqw;animation:bubble .75s linear infinite}
+@keyframes bubble{to{background-position:.97cqw -.85cqw}}
+.burn{z-index:1}.burn.on{box-shadow:0 0 1.8cqw #ff491a,inset 0 0 2cqw red}
+.device .steam{z-index:3}
+.ramekin{position:absolute;left:32%;top:52%;width:30%;height:20%;border-radius:9% 9% 42% 42%/20% 20% 79% 79%;box-shadow:.4cqw .8cqw .5cqw #170c0999;background:linear-gradient(90deg,#817464,#fff9e9 23%,#ddd6c9 59%,#fff5df 84%,#8d7e67)}
+.ramekin:before{content:'';position:absolute;inset:-23% 0 69%;border:.35cqw solid ivory;border-radius:50%;background:radial-gradient(ellipse at 42% 62%,#fce5a4,#c58b4c 70%,#715230);box-shadow:inset 0 .4cqw .6cqw #5e382955,0 .3cqw .1cqw #305073}
+.ramekin img{position:absolute;width:96%;height:53%;left:2%;top:-21%;object-fit:cover;object-position:30% 65%;clip-path:ellipse(49% 45% at 50% 50%)}
+.ramekin.oven{top:39%;left:31%;width:28%;height:13%;transform:rotate(3deg);filter:sepia(.4)}
+.plate21{position:relative;width:49cqw;height:30cqw;filter:drop-shadow(0 1cqw 1cqw #210d0580)}
+.plate21 img{width:100%;height:100%;object-fit:contain}
+.plate21 .drizzle{position:absolute;left:18%;top:52%;width:64%;height:26%;border-radius:50%;border-bottom:.36cqw solid #e8ad16e6;transform:rotate(-6deg);box-shadow:0 .12cqw #ab721a70}
+.dollop{position:absolute;left:25%;bottom:23%;width:13%;height:8%;border-radius:50%;background:radial-gradient(ellipse at 45% 28%,#fff,#fff9e7 50%,#d4c3a4);box-shadow:0 .2cqw .25cqw #63523644}
+.fall{position:absolute;animation:sprinkle .72s ease-in forwards;opacity:0;pointer-events:none;z-index:4;width:.48cqw;height:.8cqw;border-radius:100%;background:#ffde67}
+@keyframes sprinkle{0%{transform:translateY(-9cqw);opacity:0}15%,80%{opacity:1}100%{opacity:0;transform:translateY(0)}}
+.shaping{position:relative;width:47cqw;height:29cqw;background:#69472a;border-radius:1cqw;overflow:hidden}
+.shaping button{position:absolute;width:19%;height:35%;padding:0;border-radius:45%;background:#20140d9e;border:.2cqw dashed #ffe3a2;font-size:2.5cqw}
+.shaping button.ok{background:transparent;border:0}
+.shaping img{position:absolute;width:100%;height:100%;object-fit:cover}
+.stat{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #866337;margin:.8cqw 0;padding:.6cqw 0}
+.stat b{font-size:2.7cqw;color:#ffcd7c}
+#cine:not([hidden]){position:absolute;inset:0;background:#000;z-index:500;display:grid;place-items:center}
+#cine [hidden],#cine[hidden]{display:none!important}
+#cine video{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+#cine button{position:absolute;z-index:1;background:#130d08dc;border:solid .12cqw #d9aa54;color:#fff4db;font:bold 1.65cqw Arial;padding:.8cqw 1.5cqw;border-radius:.65cqw}
+#cine #skip{right:1.6cqw;bottom:1.6cqw}
+#cine #resume{font-size:2.4cqw}
+#note{position:relative;font-size:2cqw;pointer-events:none}
+#ui{display:contents}
+</style><main><div id="ui"><header></header><section></section><footer></footer><div id="reader" role="dialog" aria-modal="true" aria-label="Recetario de JCorzo"></div></div><div id="cine" hidden role="dialog" aria-modal="true" aria-label="Selene"><span id="note"></span><button id="resume" hidden>▶ Reproducir</button><button id="skip">Saltar vídeo</button></div></main><script>
+const pics={"23": "assets/item23.webp", "30": "assets/item30.webp", "8": "assets/item8.webp", "27": "assets/item27.webp", "9": "assets/item9.webp", "36": "assets/item36.webp", "0": "assets/item0.webp", "59": "assets/item59.webp", "56": "assets/item56.webp", "31": "assets/item31.webp", "57": "assets/item57.webp", "16": "assets/item16.webp", "21": "assets/item21.webp", "33": "assets/item33.webp", "13": "assets/item13.webp", "43": "assets/item43.webp", "51": "assets/item51.webp", "20": "assets/item20.webp", "40": "assets/item40.webp", "28": "assets/item28.webp", "35": "assets/item35.webp", "37": "assets/item37.webp", "50": "assets/item50.webp", "44": "assets/item44.webp", "12": "assets/item12.webp", "25": "assets/item25.webp", "10": "assets/item10.webp", "6": "assets/item6.webp", "17": "assets/item17.webp", "7": "assets/item7.webp", "52": "assets/item52.webp", "47": "assets/item47.webp", "42": "assets/item42.webp", "29": "assets/item29.webp", "38": "assets/item38.webp", "3": "assets/item3.webp", "39": "assets/item39.webp", "58": "assets/item58.webp", "24": "assets/item24.webp", "54": "assets/item54.webp", "26": "assets/item26.webp", "32": "assets/item32.webp", "41": "assets/item41.webp", "55": "assets/item55.webp", "2": "assets/item2.webp", "14": "assets/item14.webp", "34": "assets/item34.webp", "11": "assets/item11.webp", "1": "assets/item1.webp", "53": "assets/item53.webp"};
+const $=s=>document.querySelector(s),stage=$('section'),footer=$('footer'),reader=$('#reader'),head=$('header')
+const img=(i,cls='',style='')=>'<img alt="" class="'+cls+'" src="'+pics[i]+'" style="'+style+'">'
+const btn=(label,fn,cls='',style='')=>'<button class="'+cls+'" style="'+style+'" onclick="'+fn+'">'+label+'</button>'
+const panel=(html,w)=>'<div class="panel" style="width:'+w+'cqw">'+html+'</div>',row=s=>'<div class="row">'+s+'</div>'
+const names=['Índice','Fabada detox','Torreznos al vapor','Ensalada César sin César','Croquetas de aire','Nido de aguacate']
+pics[99]='assets/tip.webp';const foods={99:'TIP',6:'Quinoa tricolor',7:'Whey vainilla',8:'Yogur 0 %',9:'Whey neutra',10:'Aceite de oliva',11:'Aguacate',12:'Lima',13:'Sal rosa',14:'Microbrotes',32:'Levadura',33:'Velas',34:'Limón',35:'Sal de mesa',36:'Harina',37:'Huevos',30:names[5],31:names[4],47:'TETRA'}
+const recipes={4:[37,36,8,7,35,34,10],5:[11,6,8,10,13,12,9,14]},places=['Cocina','Nevera','Armario superior','Armario inferior','Cajón','Taquilla de JCorzo']
+const rooms=[17,43,41,40,44,42],shelves=[[],[[34,13,45,24,34,8,12],[34,37,45,42,11,37,14]],[[14,9,71,41,9,35,36,13],[14,50,71,32,32]],[[25,17,51,36,10]],[[34,42,30,35,33]],[[21,12,47,45,7,6]]]
+const request='Quiero algo fresco y proteico, sin carne ni frituras. Con aguacate, inspiración andina y una textura aérea. ¡Que hoy es mi cumpleaños!'
+let bag,room,page,recipe,sel,miss,raf,last,pos,elapsed,cuts,layer,dish,asked,digits,ap,power,minutes,fire,loaded,busy,back,mode,snd=true,ac
+function sound(freq=560,d=.1){try{if(!snd)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=freq;g.gain.setValueAtTime(.055,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch{}}
+function frame(title,html,line='',inventory=false,exit='home()'){
+ cancelAnimationFrame(raf);mode=title
+ head.innerHTML='<strong>'+title+'</strong>'+btn(snd?'Sonido ✓':'Silencio','snd=!snd;this.textContent=snd?&quot;Sonido ✓&quot;:&quot;Silencio&quot;')+btn('Recetario','read()')+(exit?btn('Volver',exit):'')
+ stage.innerHTML=html
+ footer.innerHTML=img(16,'','')+(inventory?'<div id="belt">'+[47,state.tip?99:null,...bag,...Array(8-bag.length).fill(null)].map(i=>i?btn(img(i)+'<span>'+short(i)+'</span>','inspect('+i+',true)','slot'):'<div class="slot"></div>').join('')+'</div>':'<div id="speech" aria-live="polite"></div>')
+ if(inventory)footer.querySelectorAll('.slot img').forEach(el=>el.style.cssText='position:static;width:100%;height:100%')
+ else speak(line)
+}
+function short(i){return ({6:'Quinoa',7:'Vainilla',9:'Neutra',10:'Aceite',14:'Brotes',35:'Sal fina',30:'Nido',31:'Croquetas'})[i]||foods[i]}
+function speak(t){$('#speech').innerHTML='<small>TORRENTE</small>'+t}
+function reset(){bag=[];recipe=room=page=miss=dish=0;asked=busy=false;digits=[];sel=[];intro()}
+function intro(){frame('MasterChef Torrente · V2.3',row('<div class="hero"></div>'+panel('<div class="tag">Capítulo III · Canal TETRA</div><h1 style="font-size:4cqw">Selene al habla</h1><p>«'+request+'»</p>'+btn('Contestar a Selene','callSelene()','cta'),48)),'¿Alta cocina? Si el libro está en la taquilla de JCorzo, ¿para qué me he subido a la encimera?',false,'')}
+function home(){syncGame('exit')}
+function explore(n){if(!n)return home();syncGame('state');
+room=n
+let html='<div class="scene" style="background-image:url('+pics[rooms[n]]+')">'
+if(!n){
+ for(let [x,y,t,fn] of [[9,56,'Nevera','explore(1)'],[40,25,'Armario','explore(2)'],[55,81,'Bajo el fregadero','explore(3)'],[23,71,'Cajón','explore(4)'],[43,55,'Preparar receta','choose()'],[78,14,'Taquilla de JCorzo','explore(5)']])html+=btn(t,fn,'hot','left:'+x+'%;top:'+y+'%')
+ if(dish)html+=btn(asked?'Colocar velas':'Entregar a Selene',asked?'candles()':'serve()','cta','position:absolute;bottom:2cqw;right:2cqw')
+}else{
+ for(let [x,y,w,h,...ids] of shelves[n])html+='<div class="shelf '+(n===1?'cold':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%">'+ids.map(i=>'<div style="width:'+100/ids.length+'%;height:100%;display:flex;align-items:flex-end">'+(bag.includes(i)?'':btn(img(i), 'inspect('+i+',false)','object','width:100%;min-height:0'))+'</div>').join('')+'</div>'
+ html+='<div class="sceneaside">'+btn('← Volver','home()')+panel('Toca un producto para verlo. Pulsa su hueco para devolverlo.',20)+'</div>'
+}
+frame(places[n]+' · '+bag.length+'/8',html+'</div>','',true,n?'home()':'')
+}
+function inspect(i,owned){
+ if(i===47)return syncGame('radio')
+ if(i===99||i===dish)return frame(foods[i],panel(img(i,'','height:23cqw;max-width:100%;object-fit:contain')+btn('Guardar','explore(room)'),50),i===99?'JCorzo Chicote':'Tengo que llevar el plato a CTplan.')
+ if(i===33&&!asked)return frame('Velas de cumpleaños',panel(img(i,'','height:23cqw')+btn('Volver','explore(room)'),55),'Ya habrá tiempo de soplar.')
+ let options=owned?btn('Devolver','give('+i+')')+btn('Volver a la sala','home()'):bag.length<8?btn('Coger','take('+i+')','cta'):'Inventario lleno'
+ frame(places[room],row(img(i,'','width:39cqw;height:34cqw;object-fit:contain')+panel('<h2>'+foods[i]+'</h2><p></p>'+row(options+btn('Salir','explore(room)')),48)),bag.length===8&&!owned?'Me falta sitio. Pulsa un producto de la barra y devuélvelo.':'Aquí no hay ticket de compra. Espero que admitan devoluciones.')
+}
+function take(i){if(!bag.includes(i)&&bag.length<8)bag.push(i);sound();explore(room)}
+function give(i){bag=bag.filter(k=>k!==i);sound(340);explore(room)}
+function read(){reader.className='open';stage.inert=footer.inert=head.inert=true;turn(0)}
+function turn(d){page=(page+d+6)%6
+reader.innerHTML='<div id="paper">'+img(page<4?page:page+34,'','')+'</div>'+row(btn('◀','turn(-1)')+btn(page?'Índice':'Ver recetas',page?'turn(-page)':'turn(1)')+btn('▶','turn(1)')+btn('Ampliar','zoom()')+(page>=4?btn('Nota de JCorzo','note()','cta'):'')+btn('Salir ×','closeBook()'))
+$('#paper img').onclick=zoom
+if(!page){for(let i=1;i<=5;i++){let b=document.createElement('button');b.style.cssText='position:absolute;left:51%;width:40%;top:'+(7.15+(i-1)*7.4)+'cqw;height:7cqw;background:transparent;border:none;box-shadow:none';b.setAttribute('aria-label',names[i]);b.onclick=()=>turn(i);reader.appendChild(b)}}}
+function note(){reader.innerHTML=panel('<h2>'+names[page]+'</h2><p class="pageNote">'+(page===5?'Mantequilla vegetal azteca <b>(Aguacates)</b> · Perlas ancestrales de los Andes <b>(Quinoa tricolor)</b> · Nube láctea de pureza absoluta <b>(Yogur 0 %)</b> · Oro líquido de proximidad <b>(Aceite de oliva)</b> · Lágrimas del Himalaya <b>(Sal rosa)</b> · Rocío cítrico esmeralda <b>(Lima)</b> · Polvo de juventud eterna sin personalidad <b>(Whey neutra)</b> · Brotes de esperanza <b>(Microbrotes)</b>.<br><br>Cuece las perlas en la vitro al nivel 9 durante 15 minutos. Mezcla y bate la nube, el polvo, el rocío y las lágrimas. Lamina la mantequilla. Forma el nido, rellena con las perlas, corona con espuma, brotes y un hilo de oro.':'Nube proteica de gallina feliz <b>(Huevos)</b> · Polvo ancestral de espiga <b>(Harina)</b> · Yogur proteico natural <b>(Yogur 0 %)</b> · Polvo de juventud eterna aromatizado <b>(Whey vainilla)</b> · Cristales de humildad marina <b>(Sal de mesa)</b> · Rocío cítrico amarillo <b>(Limón)</b> · Aceite de oliva <b>(Aceite de oliva)</b>.<br><br>Mezcla, bate y forma las croquetas. Hornea a 180 °C durante 15 minutos. Sirve con yogur y un hilo de aceite.')+'</p>'+row(btn('Volver a la página','turn(0)')+btn('Cerrar','closeBook()')),78)}
+function zoom(ev){let p=$('#paper'),r=p.getBoundingClientRect(),x=ev?(ev.clientX-r.left)/r.width:.85,y=ev?(ev.clientY-r.top)/r.height:.5
+let on=p.classList.toggle('zoom');reader.querySelectorAll(':scope > button').forEach(b=>b.hidden=on);p.scrollLeft=on?(p.scrollWidth-r.width)*x:0;p.scrollTop=on?r.height*y:0;reader.querySelector('.row').children[3].textContent=on?'Reducir':'Ampliar'}
+let firstBook=true;function closeBook(){reader.className='';reader.innerHTML='';$('section').inert=$('footer').inert=$('header').inert=false;last=0
+ if(state.place===6&&firstBook){firstBook=false;if(!state.first)return home();explore(5);stage.insertAdjacentHTML('beforeend', '<button style="position:absolute;bottom:2%;left:3%;width:94%;font-size:1.75cqw;padding:1cqw;z-index:9;white-space:normal" onclick="this.remove()">Coge los productos que necesites para preparar la comida de Selene, y busca más productos por el resto de la cocina. ✓</button>')}
+}
+document.onkeydown=e=>{if(reader.className){if(e.key==='Escape')closeBook();if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)}}
+function choose(){
+ if(dish)return frame('Plato preparado',panel(btn('Volver','home()'),50),asked?'Busca las velas en el cajón.':'Lleva el plato a CTplan.')
+ frame('Encimera · Elegir receta',row([4,5].map(i=>panel(img(i===4?31:30,'','width:36cqw;height:21cqw;object-fit:contain')+'<h2 style="font-size:2.5cqw">'+names[i]+'</h2><p></p>'+btn('Preparar receta','begin('+i+')','cta'),43)).join('')),'Las notas de JCorzo están en las recetas 4 y 5 del recetario. Y yo sin mis gafas de leer etiquetas.')
+}
+function begin(i){recipe=i;page=i;sel=[];cuts=new Set;layer=0;selectFood()}
+function selectFood(){
+ let list=bag.filter(i=>i!==33)
+ frame(names[recipe],panel('<h2>¿Qué va en la mezcla?</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqw;margin:1cqw auto">'+list.map(i=>btn(img(i)+foods[i],'mark('+i+')','pick '+(sel.includes(i)?'sel':''))).join('')+'</div>'+row(btn('Cambiar receta','choose()')+btn('Preparar · '+sel.length,'validate()','cta')),78),list.length?'Toca los productos que quieras usar. Puedes volver a la cocina para cambiar lo que llevas.':'¡Aquí no hay ni para un pincho! Vuelve a la cocina y busca provisiones.')
+}
+function mark(i){sel=sel.includes(i)?sel.filter(x=>x!==i):sel.concat(i);selectFood()}
+
+function errors(){
+ const target=recipes[recipe]
+ return [sel.filter(i=>!target.includes(i)).length,target.filter(i=>!sel.includes(i)).length]
+}
+function validate(){
+ const [wrong,missing]=errors()
+ if(wrong||missing)return ruin('mix')
+ if(recipe===4)mix(0);else appliances()
+}
+function ruin(reason){
+ miss++;sound(120,.6)
+ const [wrong,missing]=errors()
+ const [id,title,quip]={
+ mix:[20,'Mejunje incomestible','El tenedor ha pedido el traslado a otra cocina.'],
+ raw:[54,'Se ha quedado crudo','¡Esto todavía está mirando el reloj a ver cuándo empieza la cocción!'],
+ burnt:[21,'Se ha quemado','Un minuto de silencio por la cena. Y otro por el estropajo.'],
+ device:[20,'Equipo equivocado','¿Y si le hacemos caso al libro antes de que venga el seguro?']
+ }[reason]
+ const detail=reason==='mix'?'<div class="stat">Ingredientes incorrectos <b>'+wrong+'</b></div><div class="stat">Ingredientes que faltan <b>'+missing+'</b></div>':'<p>'+equipment[ap]+' · '+(ap===2?'Nivel ':'')+power+units[ap]+' · '+minutes+' min</p>'
+ frame('Incidente culinario',row(img(id,'pop','width:47cqw;height:34cqw;object-fit:contain')+panel('<h2>'+title+'</h2>'+detail+'<p>Conservas tus ingredientes.</p>'+btn('Reintentar',reason==='mix'?'selectFood()':reason==='device'?'appliances()':'machine()','cta'),43)),quip)
+}
+const equipment=['Horno','Microondas','Vitrocerámica'],images=[28,25,24],units=[' °C',' W',''],maxP=[250,900,9],minP=[50,100,1],inc=[10,100,1]
+function appliances(){frame('Cocción · '+names[recipe],row(images.map((v,i)=>btn(img(v,'','width:27cqw;height:17cqw;display:block;border-radius:.6cqw;margin-bottom:1cqw')+equipment[i],'setup('+i+')')).join('')),'Cada aparato tiene su truco. Pulsa los mandos o usa los botones de ajuste.')}
+function setup(i){ap=i;power=[150,500,5][i];minutes=10;loaded=false;fire=-1;machine()}
+function change(k,d){if(k)minutes=Math.max(0,Math.min(ap===0?60:30,minutes+d));else power=Math.min(maxP[ap],Math.max(minP[ap],power+d*inc[ap]));sound(450,.045);machine()}
+const xy=(x,y)=>'left:'+x+'%;top:'+y+'%'
+
+const burners=[[33,23],[65,24],[34,54],[67,55]]
+function surface(running=false,opening=false,cooked=false){
+ let src=opening?[27,26,24][ap]:images[ap]
+ if(opening&&loaded&&ap===0&&recipe===4)src=cooked?55:56
+ let s='<div class="device" style="background-image:url('+pics[src]+')">'
+ if(ap===2){
+ burners.forEach(([x,y],j)=>{
+ s+=btn(fire===j?'':j+1,running||cooked?'':'fire='+j+';loaded=true;machine()','burn '+(fire===j&&running?'on':''),xy(x,y))
+ if(fire===j)s+='<div class="pot" style="'+xy(x-11.4,y-22)+'">'+img(cooked?59:23)+(running?'<i class="grains"></i><i class="boil"></i>':'')+'</div>'
+ })
+ s+='<div style="position:absolute;bottom:7%;left:39%;background:#090909;color:#ff554b;padding:.4cqw 1cqw;font:bold 1.9cqw monospace">P'+power+' · '+minutes+'′</div>'
+ }else if(opening){
+ if(loaded&&!(ap===0&&recipe===4))s+='<div class="ramekin '+(ap===0?'oven':'')+'">'+img(recipe===4?54:51)+'</div>'
+ }else{
+ let coords=ap===0?[[75,32],[75,74]]:[[84,31],[84,65]]
+ coords.forEach(([x,y],j)=>s+=btn('<i style="transform:rotate('+(-135+270*(j?minutes/(ap?30:60):(power-minP[ap])/(maxP[ap]-minP[ap])))+'deg)"></i>',running?'':'change('+j+',1)','lever',xy(x,y)))
+ if(running)s+='<div class="pulse" style="position:absolute;left:15%;top:20%;width:49%;height:55%;background:radial-gradient(#ffb12888,transparent)"></div>'
+ }
+ if(running){let [x,y]=ap===2?burners[fire]:[40,50];s+='<div class="steam" style="'+xy(x-5,y-12)+';color:'+'#fff'+'">♨</div>'}
+ return s+'</div>'
+}
+function machine(){
+ let controls=[(ap===2?'Nivel ':'')+power+units[ap],minutes+' min'].map((t,j)=>'<small style="margin-top:1cqw">'+[ap===0?'TEMPERATURA':'POTENCIA','TIEMPO'][j]+'</small>'+row(btn('−','change('+j+',-1)')+'<b style="min-width:9cqw">'+t+'</b>'+btn('+','change('+j+',1)'))).join('')
+ frame(equipment[ap],row(surface()+panel('<h2>'+equipment[ap]+'</h2>'+controls+'<p></p>'+(ap===2?'':btn(loaded?'Abrir puerta':'Abrir puerta','door()'))+'<p></p>'+btn('Iniciar','heat()','cta')+'<p></p>'+btn('Otro equipo','appliances()'),28)),ap===2?'Elige uno de los cuatro fuegos para colocar el cazo. Ajusta el nivel y los minutos.':loaded?'Puerta cerrada. Ajusta los mandos y dale a Iniciar.':'Abre la puerta e introduce la preparación. El mando superior ajusta el calor y el inferior, el tiempo.')}
+function door(){frame(equipment[ap]+' · Abierto',row(surface(false,true)+panel('<h2>Puerta abierta</h2><p></p>'+btn(loaded?'Sacar':'Introducir','loaded=!loaded;door()','cta')+'<p></p>'+btn('Cerrar puerta','machine()'),26)),'¿Aquí se cocina o se expone el género?')}
+
+function result(){
+ if(ap!==(recipe===4?0:2))return 'device'
+ const target=recipe===4?180:9
+ if(minutes<15)return 'raw'
+ if(minutes>15)return 'burnt'
+ return power<target?'raw':power>target?'burnt':'ok'
+}
+function heat(){if(!loaded||!minutes)return speak('Falta colocar el recipiente o ajustar el tiempo.')
+ busy=true;frame('Cocción en curso',row(surface(true)+panel('<div class="tag">Tiempo acelerado</div><div class="big" id="clock">'+minutes+' min</div>',26)),'Como se entere Masco de que estoy cocinando, se come hasta el temporizador.','' ,'')
+ let t=0,prev=0;function run(now){if(prev&&!reader.className&&!document.hidden)t+=Math.min(80,now-prev);prev=now
+ if(t>=3500){busy=false;sound(880,.5);if(result()!=='ok')return ruin(result())
+ return frame('Cocción terminada',row(surface(false,true,true)+panel(btn(ap===2?'Escurrir':'Sacar bandeja',ap===2?'mix(0)':'plating()','cta'),26)),'¡Que quema, que quema!')}
+ $('#clock').textContent=Math.ceil(minutes*(1-t/3500))+' min';if(Math.floor(t/150)!==Math.floor((t-16)/150))sound(95+Math.random()*150,.05);raf=requestAnimationFrame(run)}raf=requestAnimationFrame(run)}
+
+function drops(color){return Array.from({length:12},(_,i)=>'<i class="fall" style="left:'+(32+i*3)+'%;top:'+(42+i%3*3)+'%;background:'+color+';animation-delay:'+i*.04+'s"></i>').join('')}
+function mix(k){elapsed=last=pos=0
+frame(names[recipe],row('<div style="position:relative;width:45cqw;height:32cqw">'+img(k?57:58,'gameimg pop')+(recipe===5?drops(k?'#bce267':'#fcae99'):'')+'</div>'+panel('<div class="tag">Preparación · '+(k+1)+' / 2</div><h2>'+(k?'Batir':'Mezclar')+'</h2><p>Pulsa cuando la marca blanca esté en la zona verde.</p><div class="track"><div id="needle"></div></div>'+btn(k?'Batir':'Mezclar','beat('+k+')','cta'),43)),'A mí me dijeron que para estar en forma había que batir récords. Aquí estoy, batiendo yogures.')
+function tick(t){if(!reader.className&&!document.hidden&&last)elapsed+=Math.min(50,t-last);last=t;pos=.5-.5*Math.cos(elapsed/(k?355:470));$('#needle').style.left=pos*100+'%';raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)}
+function beat(k){if(pos<.37||pos>.63){miss++;return speak('Me ha quedado un grumo con código postal propio. ¡Otra vez!')}sound();if(!k)mix(1);else shape()}
+
+function shape(){
+ if(recipe===4){
+ const buttons=[1,2,3,4].map((n,i)=>btn(cuts.has(n)?'✓':n,'chop('+n+')',cuts.has(n)?'ok':'',xy(26+(i%2)*30,14+Math.floor(i/2)*40))).join('')
+ frame(names[recipe],row('<div class="shaping">'+img(54)+buttons+'</div>'+panel('<h2>Formar y rebozar</h2><p>Toca las marcas en orden.</p><div class="big">'+cuts.size+' / 4</div>',36)),'En mi casa también hacíamos cocina de precisión. Sobre todo al repartir el jamón.');return
+ }
+frame(names[recipe],row('<div class="board" style="background:center/cover url('+pics[11]+'),#bb8145">'+[1,2,3,4].map(n=>btn('<b>'+(cuts.has(n)?'✓':n)+'</b>','chop('+n+')','cut '+(cuts.has(n)?'ok':''),'left:'+(2+6.6*n)+'cqw')).join('')+'</div>'+panel('<h2>'+(recipe===4?'Formar y rebozar':'Cortar en láminas')+'</h2><p>Toca las marcas en orden.</p><div class="big">'+cuts.size+' / 4</div>',36)),'En mi casa también hacíamos cocina de precisión. Sobre todo al repartir el jamón.')}
+function chop(n){if(n!==cuts.size+1)return speak('¡En orden! Ahora toca el '+(cuts.size+1)+'.');cuts.add(n);sound(270);if(n<4)shape();else if(recipe===4)appliances();else plating()}
+
+const layers={4:['Croquetas','Yogur','Aceite'],5:['Láminas','Perlas','Espuma','Brotes','Aceite']}
+function plating(){
+ const a=layers[recipe],order=recipe===4?[2,0,1]:[2,4,0,3,1]
+ const id=(recipe===5?[53,52,51,50,30,30]:[53,31,31,31])[layer]
+ const finish=layer===a.length
+ const plate='<div class="plate21">'+img(id,'pop')+(recipe===4&&layer>=2?'<i class="dollop"></i>':'')+(finish?drops('#ffc126')+'<i class="drizzle"></i>':'')+'</div>'
+ frame('Emplatado',row(plate+panel('<h2>'+names[recipe]+'</h2><p></p>'+(finish?btn('Recoger plato','collect()','cta'):'<div class="stack">'+order.map(i=>i<layer?'<span style="color:#c6df9e">✓ '+a[i]+'</span>':btn(a[i],'addLayer('+i+')')).join('')+'</div>'),38)),finish?'¡A servir! Y que nadie toque el plato hasta que cobre.':'Primero montamos el plato y luego le damos el toque final. El orden está en la nota de JCorzo.')
+}
+function addLayer(i){if(i!==layer){if(recipe===5)parent.postMessage('bad-layer','*');miss++;return speak('Eso ahí no se sostiene ni con cemento cola. Prueba otra capa.')}layer++;plating()}
+function collect(){dish=recipe===4?31:30;bag=[dish];home()}
+function selene(n,done){
+ const box=$('#cine'),mainUI=$('#ui')
+ if(!box.hidden)return
+ const v=document.createElement('video'),skip=$('#skip'),resume=$('#resume'),note=$('#note')
+ let finished=false,url
+ function finish(){
+  if(finished)return
+  finished=true
+  v.onended=v.onpause=v.onplaying=v.onerror=null
+  v.pause();v.removeAttribute('src');v.load();v.remove()
+  if(url)URL.revokeObjectURL(url)
+  skip.onclick=resume.onclick=box.onkeydown=null
+  box.hidden=true;mainUI.inert=false
+  done()
+ }
+ function manual(){
+  if(finished||v.error||!v.paused||v.ended)return
+  resume.hidden=false;resume.focus()
+ }
+ function play(){
+  resume.hidden=true
+  try{const p=v.play();if(p)p.catch(manual)}catch{manual()}
+ }
+ function failed(){
+  if(finished)return
+  note.textContent='El vídeo no se ha podido reproducir.'
+  resume.hidden=true;skip.textContent='Continuar';skip.focus()
+ }
+ box.hidden=false;mainUI.inert=true
+ note.textContent='';skip.textContent='Saltar vídeo';resume.hidden=true
+ box.prepend(v);v.playsInline=true;v.setAttribute('playsinline','');v.muted=!snd
+ v.onended=finish;v.onpause=manual;v.onerror=failed
+ v.onplaying=()=>{resume.hidden=true;skip.focus()}
+ resume.onclick=play;skip.onclick=finish
+ box.onkeydown=e=>{if(e.key==='Escape')finish()}
+ try{
+  v.src='assets/V_CAP3_s'+n+'.mp4';play()
+ }catch{failed()}
+}
+function callSelene(){selene(1,home)}
+function serve(){if(!dish)return home();if(asked)return candles();selene(dish===31?2:3,served)}
+function birthday(){
+ if(digits.length!==2)return speak('Necesito dos velas.')
+ selene(digits.join('')==='30'?5:4,birthdayResult)
+}
+
+function served(){if(!dish)return home();if(asked)return candles()
+ let croq=dish===31
+ frame('Entrega · Selene',row(img(dish,'','width:47cqw;border-radius:1cqw')+panel('<div class="tag">Selene Buenrollo</div><p>'+(croq?'«¿Croquetas de aire? ¡Torrente, te he pedido alta cocina, no los restos de la aspiradora de un gimnasio!»':'«¡Qué maravilla! Pero ¿no te olvidas de algo? ¡Es mi cumpleaños! ¿Dónde están las velas?»')+'</p>'+btn(croq?'Volver a cocinar':'Buscar las velas',croq?'rejectPlate()':'asked=true;home()','cta'),43)),croq?'Pues el aire era de primera. Lo he cogido esta mañana.':'¡Me cago en los detalles emocionales!',false,'')}
+function rejectPlate(){miss++;bag=bag.filter(i=>i!==dish);dish=0;sel=[];home()}
+const nums=[2,3,8,9,0]
+function candle(n){return '<i class="digit" style="background-image:url('+pics[33]+');background-position:'+([11.6,29.7,47.8,66.6,86.9][nums.indexOf(n)])+'% 84%"></i>'}
+function candles(){
+ if(!asked||!bag.includes(33))return frame('Velas de cumpleaños',panel('<h2>'+(asked?'Te faltan las velas':'Todavía no toca soplar')+'</h2><p></p>'+btn('Volver','home()'),50),asked?'Habrá que mirar en la cocina.':'Primero que vea el plato la cumpleañera.')
+ frame('Cumpleaños de Selene',row('<div style="position:relative;width:49cqw;height:28cqw;background:center/cover url('+pics[30]+');border-radius:1cqw"><div class="row" style="position:absolute;top:-4%;left:35%;width:30%;gap:0">'+digits.map(candle).join('')+'</div></div>'+panel('<h2>¿Cuántos cumple?</h2><p>Toca dos velas en orden.</p>'+row(nums.map(n=>btn(n,'digit('+n+')',digits.includes(n)?'sel':'')).join(''))+'<div class="big">'+digits.concat(['–','–']).slice(0,2).join(' ')+'</div>'+btn('Quitar velas','digits=[];candles()')+'<p></p>'+btn('Entregar a Selene','birthday()','cta'),43)),'¿Y si le pongo una interrogación?')}
+function digit(n){if(digits.length<2&&!digits.includes(n))digits.push(n);candles()}
+function birthdayResult(){if(digits.length!==2)return speak('Necesito dos velas.');if(digits.join('')!=='30'){const answer=Number(digits.join(''))<30?'Desgraciadamente, no soy tan joven como aparento.':'¡Desgraciado! ¿Tú me ves esa edad?';parent.postMessage('bad-age','*');miss++;digits=[];return frame('Selene',panel('<h2>«'+answer+'»</h2><p>−10 puntos</p>'+btn('Cambiar velas','candles()','cta'),63),'Menos mal que no tengo que cocinar otra vez.')}
+ completed=true;syncGame('completed');sound(780,.5);frame('Cumpleaños de Selene',row(img(29,'','width:49cqw;border-radius:1cqw')+panel('<h2>¡Feliz cumpleaños!</h2><p>«¡Treinta! ¡Muy bien, Torrente! Dame un segundo para la foto y te tramito el descargo».</p><small>Fallos · '+miss+'</small>'+btn('Volver a CTplan','home()','cta'),41)),'¡Y ahora a sacar a Masco de la cocina antes de que se coma las velas!',false,'')}
+
+const state=JSON.parse(decodeURIComponent(location.hash.slice(1)))
+let completed=false
+function syncGame(action){parent.postMessage({type:'chef',action:completed&&action==='exit'?'done':action,bag,dish,miss},'*')}
+bag=state.bag;dish=state.dish;asked=state.asked;miss=state.miss;digits=[];sel=[];room=page=recipe=layer=0
+if(state.place===7)candles()
+else if(state.place===6){frame('Recetario de JCorzo',panel(btn('Abrir el libro','read()')+btn('Salir','home()'),55),'');read()}
+else if(state.place)explore(state.place)
+else choose()
+</script></html>

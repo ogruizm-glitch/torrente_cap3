@@ -1,0 +1,52 @@
+TORRENTE & ASOCIADOS · CAPÍTULO III · V09
+
+Extrae esta actualización en la carpeta de la V08 y sustituye los cuatro archivos del mismo nombre. Abre index.html en un navegador de escritorio. En móvil, utiliza un alojamiento web y juega en horizontal. Toca a Torrente para recibir pistas.
+
+La V09 conserva la partida de la V08 en el navegador cuando está disponible el almacenamiento local. Las versiones anteriores conservan sus partidas. No se conecta a Supabase ni publica resultados.
+
+RECORRIDO CON SOLUCIÓN
+Destapa el cuerpo y termina la conversación con Masco Mastín. Usa el TETRA y pide a Selene el descargo de toda la cocina. Recoge el recetario de JCorzo y sal del libro para ver los productos de su taquilla. Hay ocho huecos para ingredientes. El TETRA y la TIP tienen sus propios espacios. Gana una prueba del aseo para obtener la tarjeta.
+
+Prepara el nido de aguacate siguiendo la nota de JCorzo. Para ir a CTplan gírate en E08 y selecciona la TIP del inventario antes de pulsar la lupa de E07. Entrega el plato en E19. Cuando Selene pida las velas, gírate y repite el fichaje con la TIP en E20. Regresa a la encimera y abre el cajón. Lleva las velas a Selene y marca 30.
+
+Tras la salida de Selene, pulsa la lupa de los monitores. El PC abre el catálogo de ZARA de LuX. Pulsa «Salir» para acceder al escritorio. Las compras del probador son ficticias.
+
+En Gestión de descargos elige DX69 y ZP01H001. Pulsa «Descargo», examina el folio con la lupa y recógelo. Pulsa «CN Grillo» y recoge la etiqueta roja. Pulsa cualquiera de los dos objetos y elige «Usar con…». Desde cualquier escenario, llama a David Brotes por el TETRA o toca el descargo montado. Torrente habla y la secuencia comienza automáticamente. Se reproduce el vídeo de David disponible en la V05 (10x) y a continuación el apagón.
+
+En E13 solo queda la flecha derecha. En E14A pulsa la lupa para destapar el cuerpo. Después puedes ver la cara o examinar el yeso. Examina el agujero del techo para terminar el capítulo III.
+
+FINAL
+El cartel de capítulo conseguido dura cinco segundos. Suena Éxito una vez y se abre la felicitación de Selene. El botón ? muestra las seis zonas. «Salir y ver tu puntuación» abre el resumen y permite ver la clasificación o volver al menú. Si el navegador bloquea el vídeo automático, pulsa Continuar.
+
+SONIDO
+La canción del ruiseñor se reproduce en bucle y se regula en Opciones. Empieza al 30 % salvo que ya tengas un ajuste guardado. Se pausa en las secuencias de vídeo y en el probador de Zara y termina al conseguir el capítulo. La felicitación usa el sonido propio de las reacciones, con una ganancia del 30 % y limitador de picos.
+
+PUNTUACIÓN · CAPÍTULO III
+En portada pulsa Opciones, Clasificación y después Cambiar alias. Elige el tuyo antes de empezar. Si no lo cambias, jugarás como INVITADO. Cada alias conserva su partida y su total en el navegador de este dispositivo. El alias local no es una cuenta autenticada. El acumulado se actualiza al puntuar, también en partidas repetidas. Cargar una partida no vuelve a sumar sus puntos. Juega en una sola pestaña. La V09 conserva el acumulado local si usas el mismo navegador y origen web.
+
+Una vez por partida
++1000 Resolver el episodio al examinar el techo.
++10   Primera pregunta al cadáver.
++50   Completar una ronda de Pipí y otra de Popó, incluso si pierdes.
++50   Hacer café.
+ +5   Abrir el lavavajillas.
++10   Cada modelo distinto comprado en Zara, hasta 40 puntos. Las tallas no cuentan como modelos diferentes.
+
+Cada vez
+ +1   Elegir una opción de diálogo, excepto avanzar el texto o navegar por menús.
+ +5   Pulsar Posar, Desfilar, Brindar o Sorpréndeme.
+ +5   Activar una reacción de Selene en la felicitación.
+ -5   Perder una ronda de Pipí o Popó.
+ -5   Equivocarse de capa al emplatar el nido de aguacate.
+-50   Entregar las croquetas.
+-10   Confirmar una edad equivocada con las velas.
+-100  Intentar salir sin fichar en E07.
+
+El marcador admite valores negativos. La clasificación es local y no se envía al portal.
+
+RESUMEN DE LA PARTIDA
+Episodio resuelto incluye los 1.000 puntos del capítulo.
+Juegos suma las opciones de conversación y las reacciones de la felicitación, con un máximo de 20 puntos por tocar a Selene.
+Penalizaciones recoge todas las restas.
+Bonificaciones incluye la primera pregunta al cadáver, el café, abrir el lavavajillas, terminar ambos juegos del aseo y Zara de LuX. Las compras y acciones del probador suman hasta 80 puntos en conjunto.
+Al alcanzar los límites puedes seguir jugando. Los límites se reinician al comenzar una partida nueva.
