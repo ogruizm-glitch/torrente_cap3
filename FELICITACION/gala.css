@@ -38,3 +38,7 @@ nav button{pointer-events:auto}
 #resume{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2cqw}
 aside{display:none}
 @media(orientation:portrait){aside{display:block;position:fixed;bottom:12vh;text-align:center;padding:1em;font-size:4vw}}
+
+#gala[data-mode="idle"] #notice{font:bold 2.9cqw/1.18 Arial,sans-serif;color:#ff4545;background:#16090aeb;border-left:.35cqw solid #ff4545;max-width:36%;text-shadow:0 .12cqw .25cqw #000;animation:noticePulse 1.6s ease-in-out infinite}
+@keyframes noticePulse{50%{box-shadow:0 0 1.1cqw #ff4545aa}}
+@media(prefers-reduced-motion:reduce){#notice{animation:none!important}}

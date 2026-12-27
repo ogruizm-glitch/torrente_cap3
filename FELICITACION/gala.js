@@ -20,7 +20,7 @@ function track(){
  }
 }
 film.ontimeupdate=track
-let current=-1, ticket=0, timer
+let current=-1, ticket=0, timer, reacted=false
 function hints(on){
  spots.classList.toggle('show',on)
  get('hint').setAttribute('aria-pressed',String(on))
@@ -35,8 +35,8 @@ function show(mode){
  get('skip').hidden=mode!=='intro'&&mode!=='reaction'
  get('mute').hidden=mode==='cover'
  hints(false)
- if(mode==='idle'){
-  get('notice').textContent='Pulsa sobre diferentes partes de Selene para que proteste'
+ if(mode==='idle'&&!reacted){
+  get('notice').textContent='Pincha a Selene con  ratón y verás como se queja !!'
   get('notice').hidden=false
 
  }
@@ -68,13 +68,14 @@ function play(n){
 film.onplaying=()=>get('resume').hidden=true
 film.onpause=()=>{if(current>=0&&!film.ended&&film.paused&&!film.error&&film.readyState>=2)get('resume').hidden=false}
 get('resume').onclick=()=>film.error?play(current):resume()
-get('start').onclick=get('again').onclick=()=>play(0)
+get('start').onclick=get('again').onclick=()=>{reacted=false;play(0)}
 get('skip').onclick=()=>play(1)
 get('hint').onclick=()=>hints(!spots.classList.contains('show'))
 for(const b of spots.querySelectorAll('button')){
  b.onclick=()=>{
   if(spots.hidden)return
   if(parent!==window)parent.postMessage('selene-touch','*')
+  reacted=true
   play(b.dataset.clip)
  }
 }
